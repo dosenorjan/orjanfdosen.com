@@ -17,7 +17,7 @@ const TEGNINGER = [
   v("kolsa-s-toppen-32-5x24-cm-framed-white-oiled-oak-ivory-mat.jpg", "Kolsås toppen", "32,5 × 24", "", "", 0),
   v("kolsa-stoppen-ipad-framed-natural-ash-cotton-rag.jpg", "Kolsås toppen (digital)", "", "digital (iPad)", "", 0),
   v("mor-og-barn-ink-15x23cm-framed-burnished-bronze-tray.jpg", "Mor og barn", "15 × 23", "blekk", "", 0),
-  v("print01-framed-gallery-alabaster-linen.jpg", "Tresnitt", "", "", "", 0),
+  v("print01-framed-gallery-alabaster-linen.jpg", "Tresnitt", "", "", "1/20 ex", 0),
   v("relief-study-ipad-framed-architectural-satin-brass.jpg", "Relieffstudie", "", "digital (iPad)", "", 0),
   v("reliefstudy-ipad02-framed-ebonized-ash-floater.jpg", "Relieffstudie II", "", "digital (iPad)", "", 0),
   v("reliefstudy-ipad03-framed-matte-slate-charcoal-mat.jpg", "Relieffstudie III", "", "digital (iPad)", "", 0),
