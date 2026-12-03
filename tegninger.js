@@ -5,7 +5,7 @@ const TEGNINGER = [
   v("berliner-dom-2-31x21-5cm-framed-ebonized-ash-floater.jpg", "Berliner Dom 2", "31 × 21,5", "", "", 0),
   v("dame-ink-16-8x23cm-framed-smoked-walnut-ivory-mat.jpg", "Dame", "16,8 × 23", "blekk", "", 0),
   v("den-som-kaster-f-rste-stein-32-5x24cm-framed-smoked-walnut-ivory-mat.jpg", "Den som kaster første stein", "32,5 × 24", "", "", 0),
-  v("eld-sen-etter-raphael-21x31cm-framed-matte-ebony-parchment-mat.jpg", "Eldsen, etter Raphael", "21 × 31", "", "", 0),
+  v("eld-sen-etter-raphael-21x31cm-framed-matte-ebony-parchment-mat.jpg", "Etter Raphael", "21 × 31", "", "", 0),
   v("engel-inkwash-18x23-3cm-framed-ebonized-ash-floater.jpg", "Engel", "18 × 23,3", "blekk og lavering", "", 0),
   v("engel_ipad.jpg", "Engel", "", "digital (iPad)", "", 0),
   v("etter-raphael-last-meal-41x27cm-framed-splined-walnut-brass-keys.jpg", "Etter Raphael, siste måltid", "41 × 27", "", "", 0),
