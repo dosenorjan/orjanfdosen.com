@@ -1,6 +1,6 @@
 // Tegninger. Rett tittel/mål/teknikk/info/år for hånd. Nye filer legges til av lag_tegninger.py
 const TEGNINGER = [
-  v("adleys-27-5x21cm-framed-ebonized-ash-floater.jpg", "Adleys", "27,5 × 21", "", "", 0),
+  v("adleys-27-5x21cm-framed-ebonized-ash-floater.jpg", "Adlershof", "27,5 × 21", "", "", 0),
   v("arkengel-michael-framed-gallery-alabaster-linen.jpg", "Erkeengel Michael", "", "", "", 0),
   v("berliner-dom-2-31x21-5cm-framed-ebonized-ash-floater.jpg", "Berliner Dom 2", "31 × 21,5", "", "", 0),
   v("dame-ink-16-8x23cm-framed-smoked-walnut-ivory-mat.jpg", "Dame", "16,8 × 23", "blekk", "", 0),
@@ -17,7 +17,7 @@ const TEGNINGER = [
   v("kolsa-s-toppen-32-5x24-cm-framed-white-oiled-oak-ivory-mat.jpg", "Kolsås toppen", "32,5 × 24", "", "", 0),
   v("kolsa-stoppen-ipad-framed-natural-ash-cotton-rag.jpg", "Kolsås toppen (digital)", "", "digital (iPad)", "", 0),
   v("mor-og-barn-ink-15x23cm-framed-burnished-bronze-tray.jpg", "Mor og barn", "15 × 23", "blekk", "", 0),
-  v("print01-framed-gallery-alabaster-linen.jpg", "Print", "", "", "", 0),
+  v("print01-framed-gallery-alabaster-linen.jpg", "Tresnitt", "", "", "", 0),
   v("relief-study-ipad-framed-architectural-satin-brass.jpg", "Relieffstudie", "", "digital (iPad)", "", 0),
   v("reliefstudy-ipad02-framed-ebonized-ash-floater.jpg", "Relieffstudie II", "", "digital (iPad)", "", 0),
   v("reliefstudy-ipad03-framed-matte-slate-charcoal-mat.jpg", "Relieffstudie III", "", "digital (iPad)", "", 0),
