@@ -59,7 +59,7 @@ const SEKSJONER = [
     v("scho-neweide-landschaft-framed-architectural-satin-brass.jpg", "Schöneweide landschaft", "40 × 60", "olje på lin", "Malt fra sykkel på en sommerdag.", 2025),
     v("d-skog-framed-burnished-bronze-tray.jpg", "Død skog", "30 × 24", "akryl på lerret", "Døde trær er god brennsel.", 2026),
     v("stilleben-med-pretzel-framed-ebonized-ash-floater.jpg", "Stilleben, pretzel", "40 × 30", "olje på lerret", "I en malers fattige dager avsløres hans karakter som tungsindig eller lettsindig.", 2024),
-    v("stokk-stilleben-jpg-framed-burnished-bronze-tray.jpg", "Stilleben med stikk", "40 × 30", "olje på lerret", "Et godt eksempel på et mislykket stilleben.", 2024),
+    v("stokk-stilleben-jpg-framed-burnished-bronze-tray.jpg", "Stilleben med stokk og stein", "40 × 30", "olje på lerret", "Et godt eksempel på et mislykket stilleben.", 2024),
     v("tekanne-still-framed-blackened-hot-rolled-steel.jpg", "Stilleben med tekanne", "40 × 30", "olje på lerret", "For hver kopp te blir man mer edru.", 2024),
     v("cowboy-i-lyset-framed-blackened-hot-rolled-steel.jpg", "Cowboy i lyset", "60 × 40", "olje på lin", "Lengsel etter evigheten, fordi den finnes.", 2024),
     v("morten-va-gen-framed-nordic-quarter-sawn-oak.jpg", "Morten J. Vågen", "49 × 50", "olje på lin", "Kunstneren fra Haugesund: Morten Jensen Vågen.", 2025),
