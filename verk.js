@@ -53,17 +53,17 @@ const HOVEDLOP = [
 // Legg til et nytt maleri: én linje i listen under. Flytt en linje for å endre rekkefølge.
 const SEKSJONER = [
   { tittel: "Landskap, stilleben og portretter", bg: LYS, verk: [
-    v("terracina-fjell-framed-venetian-mecca-silver.jpg", "Terracina fjell", "49 × 45", "olje på lin", "", 2026),
-    v("terracina-tr-r-framed-nordic-quarter-sawn-oak.jpg", "Terracina trær", "60 × 50", "olje på lin", "", 2026),
-    v("hule-terracina-framed-empire-gilt-charcoal-liner.jpg", "Hule, Terracina", "60 × 50", "akryl på bomull", "", 2026),
-    v("scho-neweide-landschaft-framed-architectural-satin-brass.jpg", "Schöneweide landschaft", "40 × 60", "olje på lin", "", 2025),
-    v("d-skog-framed-burnished-bronze-tray.jpg", "Død skog", "30 × 24", "akryl på lerret", "", 2026),
-    v("stilleben-med-pretzel-framed-ebonized-ash-floater.jpg", "Stilleben, pretzel", "40 × 30", "olje på lerret", "", 2024),
-    v("stokk-stilleben-jpg-framed-burnished-bronze-tray.jpg", "Stilleben med stikk", "40 × 30", "olje på lerret", "", 2024),
-    v("tekanne-still-framed-blackened-hot-rolled-steel.jpg", "Stilleben med tekanne", "40 × 30", "olje på lerret", "", 2024),
-    v("cowboy-i-lyset-framed-blackened-hot-rolled-steel.jpg", "Cowboy i lyset", "60 × 40", "olje på lin", "", 2024),
-    v("morten-va-gen-framed-nordic-quarter-sawn-oak.jpg", "Morten J. Vågen", "49 × 50", "olje på lin", "", 2025),
-    v("einar-furnes-framed-burnished-bronze-tray.jpg", "Portrett av min far", "60 × 40", "olje på lin", "", 2026),
+    v("terracina-fjell-framed-venetian-mecca-silver.jpg", "Terracina fjell", "49 × 45", "olje på lin", "Tempelhøyden i byen.", 2026),
+    v("terracina-tr-r-framed-nordic-quarter-sawn-oak.jpg", "Terracina trær", "60 × 50", "olje på lin", "En treklynge som troner over en parkeringsplass.", 2026),
+    v("hule-terracina-framed-empire-gilt-charcoal-liner.jpg", "Hule, Terracina", "60 × 50", "akryl på bomull", "En hule for refleksjon.", 2026),
+    v("scho-neweide-landschaft-framed-architectural-satin-brass.jpg", "Schöneweide landschaft", "40 × 60", "olje på lin", "Malt fra sykkel på en sommerdag.", 2025),
+    v("d-skog-framed-burnished-bronze-tray.jpg", "Død skog", "30 × 24", "akryl på lerret", "Døde trær er god brennsel.", 2026),
+    v("stilleben-med-pretzel-framed-ebonized-ash-floater.jpg", "Stilleben, pretzel", "40 × 30", "olje på lerret", "I en malers fattige dager avsløres hans karakter som tungsindig eller lettsindig.", 2024),
+    v("stokk-stilleben-jpg-framed-burnished-bronze-tray.jpg", "Stilleben med stikk", "40 × 30", "olje på lerret", "Et godt eksempel på et mislykket stilleben.", 2024),
+    v("tekanne-still-framed-blackened-hot-rolled-steel.jpg", "Stilleben med tekanne", "40 × 30", "olje på lerret", "For hver kopp te blir man mer edru.", 2024),
+    v("cowboy-i-lyset-framed-blackened-hot-rolled-steel.jpg", "Cowboy i lyset", "60 × 40", "olje på lin", "Lengsel etter evigheten, fordi den finnes.", 2024),
+    v("morten-va-gen-framed-nordic-quarter-sawn-oak.jpg", "Morten J. Vågen", "49 × 50", "olje på lin", "Kunstneren fra Haugesund: Morten Jensen Vågen.", 2025),
+    v("einar-furnes-framed-burnished-bronze-tray.jpg", "Portrett av min far", "60 × 40", "olje på lin", "Min far på studioet i Berlin.", 2026),
     v("selvportrett-akryl-framed-burnished-bronze-tray.jpg", "Selvportrett med Nordlands emblem", "24 × 30", "akryl på bomull", "", 2026),
   ]},
   { tittel: "Maria og barn", bg: MIDDELS, verk: [
