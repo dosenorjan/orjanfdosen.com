@@ -1,0 +1,77 @@
+/* ny.css lastes ETTER style.css og overstyrer det som må endres.
+   style.css kan stå urørt. */
+
+:root {
+    --bg: #f2f2f0;
+    --fg: #111111;
+}
+
+html,
+body {
+    background: var(--bg);
+    color: var(--fg);
+    transition: background-color 0.9s ease, color 0.9s ease;
+}
+
+.info-toggle { color: inherit; }
+.artwork-details { border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent); }
+.page-notes { border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent); margin-top: 14vh; }
+.lightbox { background: var(--bg); }
+
+/* Rutenett: landskap, stilleben, tegninger */
+.grid-section {
+    width: 100%;
+    padding: 16vh 8vw 8vh;
+}
+
+.seksjon-tittel {
+    margin: 0 0 9vh;
+    font-size: 0.72rem;
+    line-height: 1.4;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: 10vh 4vw;
+    align-items: end;
+}
+
+/* Mobil: midtverket først og stort, sidebildene som par under */
+@media (max-width: 700px) {
+    .x-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 10vh 5vw;
+    }
+
+    .x-row .x-center {
+        grid-column: 1 / -1;
+        order: -1;
+        width: 92%;
+        margin: 0 auto;
+    }
+
+    .x-row-lower {
+        width: 100%;
+        margin-top: 10vh;
+    }
+
+    .x-row:not(.x-row-lower) .x-side:last-child { margin-top: 6vh; }
+
+    .interlude {
+        width: 86%;
+        margin-top: 16vh;
+        grid-template-columns: 1fr;
+        gap: 14vh;
+    }
+
+    .grid-section { padding: 12vh 6vw 6vh; }
+    .grid { grid-template-columns: 1fr 1fr; gap: 8vh 5vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html, body { transition: none; }
+}

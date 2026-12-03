@@ -1,0 +1,76 @@
+// ============================================================
+// VERKLISTE. Ett verk = én linje:  v("fil", "Tittel", "mål h × b", "teknikk", "infosetning", år)
+// Tomme felt ("" eller 0) hoppes over på siden.
+// Bildene ligger i images/Nyttdesign/
+// ============================================================
+
+const v = (fil, tittel, mal = "", teknikk = "", info = "", ar = 0, kilde = "") =>
+  ({ fil, tittel, mal, teknikk, info, ar, kilde });
+
+// Tre valører. BYTT disse tre til dine egne fargekoder.
+const LYS = "#f2f2f0", MIDDELS = "#d9d9d6", MORK = "#8f8f8c";
+
+// ---------- HOVEDLØPET (den kirkelige arkitekturen) ----------
+// inngang: ett verk under signaturen
+// x:       trio = [side, MIDT, side], par = [venstre, høyre] (begge valgfrie)
+// mellomrom: to verk side om side
+const HOVEDLOP = [
+  { type: "inngang", bg: LYS, verk: [
+    v("selvportrett-23-framed-obsidian-steel-brass-lip.jpg", "Selvportrett 23", "30 × 40", "olje", "Kunstneren, 37 år inn i livet.")
+  ]},
+
+  { type: "x", bg: LYS,
+    trio: [
+      v("ridder-framed-venetian-mecca-silver.jpg", "Temmer av beist", "48 × 61", "olje", "Mann fikk herredømme over alle skapningene."),
+      v("king-of-the-jews-framed-dutch-baroque-ebony.jpg", "King of the Jews", "100 × 120", "olje", "«King of the Jews» var ment som hån. Men ordene ble stående."),
+      v("kristus-rex-framed-matte-slate-charcoal-mat.jpg", "Kristus Rex", "40 × 50", "olje", "Et portrett av en tilfeldig mann som kunstneren først trodde var Jesus.")
+    ],
+    par: [
+      v("da-pen-framed-florentine-23k-gold-leaf.jpg", "Dåpen", "77 × 50", "olje", "Alle døpte med vann. Én døpte med Den hellige ånd."),
+      v("livets-sirkel-framed-verdigris-oxidized-bronze.jpg", "Livets sirkel", "80 × 71", "olje", "Et mønster som gjentar seg i alt fra matretter til årstider: fødsel, liv, nedbrytning, død, forvandling.")
+    ]},
+
+  { type: "mellomrom", bg: MIDDELS, verk: [
+    v("livets-bok-22-framed-florentine-23k-gold-leaf.jpg", "Livets bok", "38 × 29", "olje", "En referanse til «Livets bok», der navnene til de hellige står skrevet. Figurene er hentet fra italiensk maleri."),
+    v("minesko-framed-atelier-brass-riveted-bronze.jpg", "Mine Sko", "140 × 150", "olje", "Hvert menneske har sitt eget ganglag.")
+  ]},
+
+  { type: "x", to: true, bg: LYS,
+    trio: [
+      v("jesus-pa-vann-framed-ebonized-ash-floater.jpg", "Jesus på Vann", "60 × 80", "olje", "Uten tro synker du."),
+      v("revelation-framed-dutch-baroque-ebony.jpg", "Revelation", "150 × 120", "olje",
+        "«Ta bokrullen og spis den! Den vil svi i magen din, men i munnen din skal den være søt som honning.»\n«Så tok jeg den lille bokrullen av engelens hånd og spiste den, og i munnen var den søt som honning. Men da jeg hadde svelget den, sved det i magen.»",
+        0, "Johannes' åpenbaring 10:9–10"),
+      v("jomfrumaria03-framed-florentine-23k-gold-leaf.jpg", "Kvinnen kledd i solen", "60 × 80", "olje", "En mann fikk en rosetorn i øyet. Hans første reaksjon var å be rosenkransen.")
+    ],
+    par: [
+      v("d-d-jesus-framed-venetian-mecca-silver.jpg", "Død Jesus", "80 × 61", "akryl", "En detalj fra et Carpaccio-maleri som ikke ble glemt. Den fortjente å bli et eget bilde."),
+      v("charlie-kirk-the-martyr-framed-barbizon-walnut-gold-bead.jpg", "Charlie Kirk", "40 × 60", "olje", "Husket som en modig mann.")
+    ]},
+];
+
+// ---------- RUTENETT-SEKSJONER ----------
+// Legg til et nytt maleri: én linje i listen under. Flytt en linje for å endre rekkefølge.
+const SEKSJONER = [
+  { tittel: "Landskap, stilleben og portretter", bg: LYS, verk: [
+    v("terracina-fjell-framed-venetian-mecca-silver.jpg", "Terracina fjell", "49 × 45", "olje på lin", "", 2026),
+    v("terracina-tr-r-framed-nordic-quarter-sawn-oak.jpg", "Terracina trær", "60 × 50", "olje på lin", "", 2026),
+    v("hule-terracina-framed-empire-gilt-charcoal-liner.jpg", "Hule, Terracina", "60 × 50", "akryl på bomull", "", 2026),
+    v("scho-neweide-landschaft-framed-architectural-satin-brass.jpg", "Schöneweide landschaft", "40 × 60", "olje på lin", "", 2025),
+    v("d-skog-framed-burnished-bronze-tray.jpg", "Død skog", "30 × 24", "akryl på lerret", "", 2026),
+    v("stilleben-med-pretzel-framed-ebonized-ash-floater.jpg", "Stilleben, pretzel", "40 × 30", "olje på lerret", "", 2024),
+    v("stokk-stilleben-jpg-framed-burnished-bronze-tray.jpg", "Stilleben med stikk", "40 × 30", "olje på lerret", "", 2024),
+    v("tekanne-still-framed-blackened-hot-rolled-steel.jpg", "Stilleben med tekanne", "40 × 30", "olje på lerret", "", 2024),
+    v("cowboy-i-lyset-framed-blackened-hot-rolled-steel.jpg", "Cowboy i lyset", "60 × 40", "olje på lin", "", 2024),
+    v("morten-va-gen-framed-nordic-quarter-sawn-oak.jpg", "Morten J. Vågen", "49 × 50", "olje på lin", "", 2025),
+    v("einar-furnes-framed-burnished-bronze-tray.jpg", "Portrett av min far", "60 × 40", "olje på lin", "", 2026),
+    v("selvportrett-akryl-framed-burnished-bronze-tray.jpg", "Selvportrett med Nordlands emblem", "24 × 30", "akryl på bomull", "", 2026),
+  ]},
+  { tittel: "Maria og barn", bg: MIDDELS, verk: [
+    v("maria-og-barn-04-framed-blackened-hot-rolled-steel.jpg", "Maria og barn I", "55 × 84", "egg tempera på MDF", "", 2023),
+    v("jomfrumadonna01-framed-architectural-satin-brass.jpg", "Maria og barn II", "55 × 84", "egg tempera på MDF", "", 2023),
+    v("jesus-sover-i-ba-ten-framed-nordic-quarter-sawn-oak.jpg", "Jesus sover", "60 × 50", "akryl på bomull", "", 2026),
+  ]},
+];
+
+// Tegninger ligger i tegninger.js (lages av lag_tegninger.py)

@@ -1,13 +1,12 @@
-
-<!DOCTYPE html
+<!DOCTYPE html>
 <html lang="no">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Ørjan F. Døsen</title>
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="ny.css">
 
     <!-- Privacy-friendly analytics by Plausible -->
     <script async src="https://plausible.io/js/pa-5T9kc93hVPlqg6MKq_qVN.js"></script>
@@ -15,333 +14,135 @@
       window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
       plausible.init()
     </script>
-
 </head>
-
 <body>
 
-    <main class="artist-page">
+    <main class="artist-page" id="side"></main>
 
-        <section class="entrance">
-
-            <img
-                class="dosen-signature"
-                src="images/dosen-signatur.png"
-                alt="Døsen"
-            >
-
-            <figure class="artwork-card entrance-work">
-                <img
-                    class="self-portrait-image artwork"
-                    src="images/selvportrett_23_clean_red.png"
-                    alt="Selvportrett 23"
-                >
-                <figcaption>
-                    <div class="artwork-meta">
-                        <h2>Selvportrett 23</h2>
-                        <button class="info-toggle" type="button" aria-expanded="false">info</button>
-                    </div>
-                    <div class="artwork-info" aria-hidden="true">
-                        <div class="info-sentence"><p>Kunstneren, 37 år inn i livet.</p></div>
-                        <div class="artwork-details">30 × 40 cm · olje</div>
-                    </div>
-                </figcaption>
-            </figure>
-
-        </section>
-
-        <!-- X 1 -->
-
-        <section class="x-section">
-
-            <div class="x-row">
-
-                <figure class="artwork-card x-side">
-                    <img class="artwork" src="images/ridder_clean_red.png" alt="Temmer av beist">
-                    <figcaption>
-                        <div class="artwork-meta">
-                            <h2>Temmer av beist</h2>
-                            <button class="info-toggle" type="button" aria-expanded="false">info</button>
-                        </div>
-                        <div class="artwork-info" aria-hidden="true">
-                            <div class="info-sentence"><p>Mann fikk herredømme over alle skapningene.</p></div>
-                            <div class="artwork-details">48 × 61 cm · olje</div>
-                        </div>
-                    </figcaption>
-                </figure>
-
-                <figure class="artwork-card x-center">
-                    <img class="artwork" src="images/king_of_the_jews_clean_red.png" alt="King of the Jews">
-                    <figcaption>
-                        <div class="artwork-meta">
-                            <h2>King of the Jews</h2>
-                            <button class="info-toggle" type="button" aria-expanded="false">info</button>
-                        </div>
-                        <div class="artwork-info" aria-hidden="true">
-                            <div class="info-sentence"><p>«King of the Jews» var ment som hån. Men ordene ble stående.</p></div>
-                            <div class="artwork-details">100 × 120 cm · olje</div>
-                        </div>
-                    </figcaption>
-                </figure>
-
-                <figure class="artwork-card x-side">
-                    <img class="artwork" src="images/kristus_rex_clean_red.png" alt="Kristus Rex">
-                    <figcaption>
-                        <div class="artwork-meta">
-                            <h2>Kristus Rex</h2>
-                            <button class="info-toggle" type="button" aria-expanded="false">info</button>
-                        </div>
-                        <div class="artwork-info" aria-hidden="true">
-                            <div class="info-sentence"><p>Et portrett av en tilfeldig mann som kunstneren først trodde var Jesus.</p></div>
-                            <div class="artwork-details">40 × 50 cm · olje</div>
-                        </div>
-                    </figcaption>
-                </figure>
-
-            </div>
-
-            <div class="x-row x-row-lower">
-
-                <figure class="artwork-card x-side">
-                    <img class="artwork" src="images/dapen_clean_red.png" alt="Dåpen">
-                    <figcaption>
-                        <div class="artwork-meta">
-                            <h2>Dåpen</h2>
-                            <button class="info-toggle" type="button" aria-expanded="false">info</button>
-                        </div>
-                        <div class="artwork-info" aria-hidden="true">
-                            <div class="info-sentence"><p>Alle døpte med vann. Én døpte med Den hellige ånd.</p></div>
-                            <div class="artwork-details">77 × 50 cm · olje</div>
-                        </div>
-                    </figcaption>
-                </figure>
-
-                <figure class="artwork-card x-side">
-                    <img class="artwork" src="images/livets_sirkel_clean_red.png" alt="Livets sirkel">
-                    <figcaption>
-                        <div class="artwork-meta">
-                            <h2>Livets sirkel</h2>
-                            <button class="info-toggle" type="button" aria-expanded="false">info</button>
-                        </div>
-                        <div class="artwork-info" aria-hidden="true">
-                            <div class="info-sentence"><p>Et mønster som gjentar seg i alt fra matretter til årstider: fødsel, liv, nedbrytning, død, forvandling.</p></div>
-                            <div class="artwork-details">80 × 71 cm · olje</div>
-                        </div>
-                    </figcaption>
-                </figure>
-
-            </div>
-
-        </section>
-
-        <!-- MELLOMROM / TO VERK -->
-
-        <section class="interlude">
-
-            <figure class="artwork-card">
-                <img class="artwork" src="images/livets_bok_clean_red.png" alt="Livets bok">
-                <figcaption>
-                    <div class="artwork-meta">
-                        <h2>Livets bok</h2>
-                        <button class="info-toggle" type="button" aria-expanded="false">info</button>
-                    </div>
-                    <div class="artwork-info" aria-hidden="true">
-                        <div class="info-sentence"><p>En referanse til «Livets bok», der navnene til de hellige står skrevet. Figurene er hentet fra italiensk maleri.</p></div>
-                        <div class="artwork-details">38 × 29 cm · olje</div>
-                    </div>
-                </figcaption>
-            </figure>
-
-            <figure class="artwork-card">
-                <img class="artwork" src="images/mine_sko_clean_red.png" alt="Mine Sko">
-                <figcaption>
-                    <div class="artwork-meta">
-                        <h2>Mine Sko</h2>
-                        <button class="info-toggle" type="button" aria-expanded="false">info</button>
-                    </div>
-                    <div class="artwork-info" aria-hidden="true">
-                        <div class="info-sentence"><p>Hvert menneske har sitt eget ganglag.</p></div>
-                        <div class="artwork-details">140 × 150 cm · olje</div>
-                    </div>
-                </figcaption>
-            </figure>
-
-        </section>
-
-        <!-- STOR LUFT MELLOM X 1 OG X 2 -->
-
-        <div class="major-air"></div>
-
-        <!-- X 2 -->
-
-        <section class="x-section x-section-two">
-
-            <div class="x-row">
-
-                <figure class="artwork-card x-side">
-                    <img class="artwork" src="images/jesus_pa_vann_clean_red.png" alt="Jesus på Vann">
-                    <figcaption>
-                        <div class="artwork-meta">
-                            <h2>Jesus på Vann</h2>
-                            <button class="info-toggle" type="button" aria-expanded="false">info</button>
-                        </div>
-                        <div class="artwork-info" aria-hidden="true">
-                            <div class="info-sentence"><p>Uten tro synker du.</p></div>
-                            <div class="artwork-details">60 × 80 cm · olje</div>
-                        </div>
-                    </figcaption>
-                </figure>
-
-                <figure class="artwork-card x-center">
-                    <img class="artwork" src="images/revelation_clean_red.png" alt="Revelation">
-                    <figcaption>
-                        <div class="artwork-meta">
-                            <h2>Revelation</h2>
-                            <button class="info-toggle" type="button" aria-expanded="false">info</button>
-                        </div>
-                        <div class="artwork-info" aria-hidden="true">
-                            <div class="info-sentence">
-                                <p>«Ta bokrullen og spis den! Den vil svi i magen din, men i munnen din skal den være søt som honning.»</p>
-                                <p>«Så tok jeg den lille bokrullen av engelens hånd og spiste den, og i munnen var den søt som honning. Men da jeg hadde svelget den, sved det i magen.»</p>
-                                <small>Johannes' åpenbaring 10:9–10</small>
-                            </div>
-                            <div class="artwork-details">150 × 120 cm · olje</div>
-                        </div>
-                    </figcaption>
-                </figure>
-
-                <figure class="artwork-card x-side">
-                    <img class="artwork" src="images/jomfru_maria_clean_red.png" alt="Kvinnen kledd i solen">
-                    <figcaption>
-                        <div class="artwork-meta">
-                            <h2>Kvinnen kledd i solen</h2>
-                            <button class="info-toggle" type="button" aria-expanded="false">info</button>
-                        </div>
-                        <div class="artwork-info" aria-hidden="true">
-                            <div class="info-sentence"><p>En mann fikk en rosetorn i øyet. Hans første reaksjon var å be rosenkransen.</p></div>
-                            <div class="artwork-details">60 × 80 cm · olje</div>
-                        </div>
-                    </figcaption>
-                </figure>
-
-            </div>
-
-            <div class="x-row x-row-lower">
-
-                <figure class="artwork-card x-side">
-                    <img class="artwork" src="images/dd_jesus_clean_red.png" alt="Død Jesus">
-                    <figcaption>
-                        <div class="artwork-meta">
-                            <h2>Død Jesus</h2>
-                            <button class="info-toggle" type="button" aria-expanded="false">info</button>
-                        </div>
-                        <div class="artwork-info" aria-hidden="true">
-                            <div class="info-sentence"><p>En detalj fra et Carpaccio-maleri som ikke ble glemt. Den fortjente å bli et eget bilde.</p></div>
-                            <div class="artwork-details">80 × 61 cm · akryl</div>
-                        </div>
-                    </figcaption>
-                </figure>
-
-                <figure class="artwork-card x-side">
-                    <img class="artwork" src="images/charlie_kirk_clean_red.png" alt="Charlie Kirk">
-                    <figcaption>
-                        <div class="artwork-meta">
-                            <h2>Charlie Kirk</h2>
-                            <button class="info-toggle" type="button" aria-expanded="false">info</button>
-                        </div>
-                        <div class="artwork-info" aria-hidden="true">
-                            <div class="info-sentence"><p>Husket som en modig mann.</p></div>
-                            <div class="artwork-details">40 × 60 cm · olje</div>
-                        </div>
-                    </figcaption>
-                </figure>
-
-            </div>
-
-        </section>
-
-        <!-- AVSLUTNING: OM, FORLAG OG OFFENTLIGGJØRINGER -->
-
-        <section class="page-notes" aria-label="Om, Døsen Forlag og offentliggjøringer">
-
-            <div class="page-note">
-                <h2>Om Ørjan F. Døsen</h2>
-                <p>Ørjan F. Døsen har en mastergrad fra Kunstakademie Düsseldorf og arbeider innenfor den europeiske kunsttradisjonen, med et eklektisk uttrykk som er hans eget.</p>
-                <a class="page-note-link" href="mailto:dosenorjan@gmail.com">dosenorjan@gmail.com</a>
-            </div>
-
-            <div class="page-note">
-                <h2>Døsen Forlag</h2>
-                <p>Bøker og utgivelser.</p>
-                <a class="page-note-link" href="https://www.dosenforlag.com/">Besøk Døsen Forlag <span aria-hidden="true">↗</span></a>
-            </div>
-
-            <div class="page-note">
-                <h2>Offentliggjøringer</h2>
-                <p class="announcement"><time datetime="2026-11-01">01.11.26</time> — Utgivelse av «DANNELSESREISEN»</p>
-            </div>
-
-        </section>
-
-    </main>
-
-    <!-- STORT BILDE -->
+    <section class="page-notes" aria-label="Om, Døsen Forlag og offentliggjøringer">
+        <div class="page-note">
+            <h2>Om Ørjan F. Døsen</h2>
+            <p>Ørjan F. Døsen har en mastergrad fra Kunstakademie Düsseldorf og arbeider innenfor den europeiske kunsttradisjonen, med et eklektisk uttrykk som er hans eget.</p>
+            <a class="page-note-link" href="mailto:dosenorjan@gmail.com">dosenorjan@gmail.com</a>
+        </div>
+        <div class="page-note">
+            <h2>Døsen Forlag</h2>
+            <p>Bøker og utgivelser.</p>
+            <a class="page-note-link" href="https://www.dosenforlag.com/">Besøk Døsen Forlag <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="page-note">
+            <h2>Offentliggjøringer</h2>
+            <p class="announcement"><time datetime="2026-11-01">01.11.26</time> — Utgivelse av «DANNELSESREISEN»</p>
+        </div>
+    </section>
 
     <div class="lightbox" id="lightbox" aria-hidden="true">
-
-        <img
-            class="lightbox-image"
-            id="lightbox-image"
-            src=""
-            alt=""
-        >
-
+        <img class="lightbox-image" id="lightbox-image" src="" alt="">
     </div>
 
+    <script src="verk.js"></script>
+    <script src="tegninger.js"></script>
     <script>
-        const artworks = document.querySelectorAll(".artwork");
-        const lightbox = document.getElementById("lightbox");
-        const lightboxImage = document.getElementById("lightbox-image");
+    const BASE = "images/Nyttdesign/";
+    const TBASE = BASE + "Tegninger/";
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-        function openLightbox(artwork) {
-            lightboxImage.src = artwork.src;
-            lightboxImage.alt = artwork.alt;
-            lightbox.classList.add("open");
-            lightbox.setAttribute("aria-hidden", "false");
-            document.body.classList.add("lightbox-open");
+    // Ett verk -> figure. Tomme felt hoppes over.
+    function fig(w, cls = "", base = BASE, eager = false) {
+        const detaljer = [w.mal && w.mal + " cm", w.teknikk, w.ar || ""].filter(Boolean).join(" · ");
+        const avsnitt = (w.info || "").split("\n").filter(Boolean).map((t) => `<p>${esc(t)}</p>`).join("");
+        const kilde = w.kilde ? `<small>${esc(w.kilde)}</small>` : "";
+        const harInfo = avsnitt || detaljer;
+        return `<figure class="artwork-card ${cls}">
+            <img class="artwork" src="${base}${encodeURI(w.fil)}" alt="${esc(w.tittel)}" ${eager ? "" : 'loading="lazy"'} decoding="async">
+            <figcaption>
+                <div class="artwork-meta"><h2>${esc(w.tittel)}</h2>${harInfo ? '<button class="info-toggle" type="button" aria-expanded="false">info</button>' : ""}</div>
+                ${harInfo ? `<div class="artwork-info" aria-hidden="true">
+                    ${avsnitt || kilde ? `<div class="info-sentence">${avsnitt}${kilde}</div>` : ""}
+                    ${detaljer ? `<div class="artwork-details">${esc(detaljer)}</div>` : ""}
+                </div>` : ""}
+            </figcaption></figure>`;
+    }
+
+    function bygg() {
+        let h = "";
+        HOVEDLOP.forEach((g, i) => {
+            if (g.type === "inngang") {
+                h += `<section class="entrance" data-bg="${g.bg}">
+                    <img class="dosen-signature" src="images/dosen-signatur.png" alt="Døsen">
+                    ${g.verk.map((w) => fig(w, "entrance-work", BASE, true)).join("")}</section>`;
+            } else if (g.type === "x") {
+                const [a, b, c] = g.trio || [];
+                h += `<section class="x-section ${g.to ? "x-section-two" : ""}" data-bg="${g.bg}">`;
+                if (g.trio) h += `<div class="x-row">${fig(a, "x-side")}${fig(b, "x-center")}${fig(c, "x-side")}</div>`;
+                if (g.par) h += `<div class="x-row x-row-lower">${g.par.map((w) => fig(w, "x-side")).join("")}</div>`;
+                h += `</section>`;
+            } else if (g.type === "mellomrom") {
+                h += `<section class="interlude" data-bg="${g.bg}">${g.verk.map((w) => fig(w)).join("")}</section>`;
+                if (HOVEDLOP[i + 1]) h += `<div class="major-air"></div>`;
+            }
+        });
+        const seksjoner = [...SEKSJONER];
+        if (typeof TEGNINGER !== "undefined" && TEGNINGER.length) {
+            seksjoner.push({ tittel: "Tegninger", bg: LYS, verk: TEGNINGER, base: TBASE });
         }
+        seksjoner.forEach((s) => {
+            h += `<section class="grid-section" data-bg="${s.bg}">
+                <h2 class="seksjon-tittel">${esc(s.tittel)}</h2>
+                <div class="grid">${s.verk.map((w) => fig(w, "", s.base || BASE)).join("")}</div></section>`;
+        });
+        document.getElementById("side").innerHTML = h;
+    }
+    bygg();
 
-        function closeLightbox() {
-            lightbox.classList.remove("open");
-            lightbox.setAttribute("aria-hidden", "true");
-            lightboxImage.src = "";
-            lightboxImage.alt = "";
-            document.body.classList.remove("lightbox-open");
+    // ---- lightbox, info-knapper (samme som før, men fungerer på alt som bygges) ----
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lightbox-image");
+    function openLightbox(a) {
+        lbImg.src = a.currentSrc || a.src; lbImg.alt = a.alt;
+        lightbox.classList.add("open"); lightbox.setAttribute("aria-hidden", "false");
+        document.body.classList.add("lightbox-open");
+    }
+    function closeLightbox() {
+        lightbox.classList.remove("open"); lightbox.setAttribute("aria-hidden", "true");
+        lbImg.src = ""; lbImg.alt = ""; document.body.classList.remove("lightbox-open");
+    }
+    document.getElementById("side").addEventListener("click", (e) => {
+        const img = e.target.closest(".artwork");
+        if (img) return openLightbox(img);
+        const btn = e.target.closest(".info-toggle");
+        if (btn) {
+            const info = btn.closest("figcaption").querySelector(".artwork-info");
+            const open = btn.getAttribute("aria-expanded") === "true";
+            btn.setAttribute("aria-expanded", String(!open));
+            info.setAttribute("aria-hidden", String(open));
+            info.classList.toggle("is-open", !open);
+            btn.textContent = open ? "info" : "info −";
         }
+    });
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
 
-        artworks.forEach((artwork) => {
-            artwork.addEventListener("click", () => openLightbox(artwork));
-        });
-
-        document.querySelectorAll(".info-toggle").forEach((button) => {
-            button.addEventListener("click", () => {
-                const info = button.closest("figcaption").querySelector(".artwork-info");
-                const open = button.getAttribute("aria-expanded") === "true";
-                button.setAttribute("aria-expanded", String(!open));
-                info.setAttribute("aria-hidden", String(open));
-                info.classList.toggle("is-open", !open);
-                button.textContent = open ? "info" : "info −";
-            });
-        });
-
-        lightbox.addEventListener("click", (event) => {
-            if (event.target === lightbox) closeLightbox();
-        });
-
-        document.addEventListener("keydown", (event) => {
-            if (event.key === "Escape") closeLightbox();
-        });
+    // ---- bakgrunnen skifter mykt mens du scroller ----
+    const zones = document.querySelectorAll("[data-bg]");
+    const root = document.documentElement;
+    let ticking = false;
+    function isDark(hex) {
+        const n = parseInt(hex.slice(1), 16);
+        return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) < 100;
+    }
+    function updateBackground() {
+        const mid = window.innerHeight / 2;
+        let cur = zones[0];
+        zones.forEach((z) => { if (z.getBoundingClientRect().top <= mid) cur = z; });
+        const bg = cur.dataset.bg;
+        root.style.setProperty("--bg", bg);
+        root.style.setProperty("--fg", isDark(bg) ? "#ece7df" : "#111111");
+        ticking = false;
+    }
+    window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(updateBackground); } }, { passive: true });
+    window.addEventListener("resize", updateBackground);
+    updateBackground();
     </script>
-
 </body>
 </html>
