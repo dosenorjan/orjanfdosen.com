@@ -25,6 +25,6 @@ const TEGNINGER = [
   v("studie-etter-raphael-inkwash-32x23-2cm-framed-matte-slate-charcoal-mat.jpg", "Studie etter Raphael", "32 × 23,2", "blekk og lavering", "", 0),
   v("tr-r-ved-kilden-26-5x17-5cm-framed-ebonized-ash-floater.jpg", "Trær ved kilden", "26,5 × 17,5", "", "", 0),
   v("tree-of-life-23-5x-15-5cm-framed-ebonized-ash-floater.jpg", "Tree of life", "23,5 × 15,5", "", "", 0),
-  v("unbenanntes-projekt-framed-smoked-walnut-ivory-mat.jpg", "Unbenanntes Projekt", "", "", "", 0),
+  v("unbenanntes-projekt-framed-smoked-walnut-ivory-mat.jpg", "Skulpturstudie", "", "digital (iPad)", "", 0),
   v("vindusutsikt-karlshorst-ipad-framed-smoked-walnut-ivory-mat.jpg", "Vindusutsikt, Karlshorst", "", "digital (iPad)", "", 0),
 ];
