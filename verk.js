@@ -69,7 +69,7 @@ const SEKSJONER = [
   { tittel: "Maria og barn", bg: MIDDELS, verk: [
     v("maria-og-barn-04-framed-blackened-hot-rolled-steel.jpg", "Maria og barn I", "55 × 84", "egg tempera på MDF", "", 2023),
     v("jomfrumadonna01-framed-architectural-satin-brass.jpg", "Maria og barn II", "55 × 84", "egg tempera på MDF", "", 2023),
-    v("jesus-sover-i-ba-ten-framed-nordic-quarter-sawn-oak.jpg", "Jesus sover", "60 × 50", "akryl på bomull", "", 2026),
+    v("jesus-sover-i-ba-ten-framed-nordic-quarter-sawn-oak.jpg", "Jesus sover under stormen", "60 × 50", "akryl på bomull", "Jesus lå og sov på en pute bak i båten. De vekket ham og sa til ham: «Mester, bryr du deg ikke om at vi går under?»\nDa reiste han seg, truet vinden og sa til sjøen: «Ti, vær stille!» Så la vinden seg, og det ble blikk stille.", 2026, "Markus 4,38–39"),
   ]},
 ];
 
