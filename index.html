@@ -58,7 +58,7 @@
             <figcaption>
                 <div class="artwork-meta"><h2>${esc(w.tittel)}</h2>${harInfo ? '<button class="info-toggle" type="button" aria-expanded="false">info</button>' : ""}</div>
                 ${harInfo ? `<div class="artwork-info" aria-hidden="true">
-                    ${avsnitt || kilde ? `<div class="info-sentence">${avsnitt}${kilde}</div>` : ""}
+                    ${avsnitt || kilde ? `<div class="info-sentence${w.kilde ? ' sitat' : ''}">${avsnitt}${kilde}</div>` : ""}
                     ${detaljer ? `<div class="artwork-details">${esc(detaljer)}</div>` : ""}
                 </div>` : ""}
             </figcaption></figure>`;
