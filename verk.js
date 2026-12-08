@@ -67,6 +67,7 @@ const SEKSJONER = [
     v("morten-va-gen-framed-nordic-quarter-sawn-oak.jpg", "Morten J. Vågen", "49 × 50", "olje på lin", "Kunstneren fra Haugesund: Morten Jensen Vågen.", 2025),
     v("einar-furnes-framed-burnished-bronze-tray.jpg", "Portrett av min far", "60 × 40", "olje på lin", "Min far på studioet i Berlin.", 2026),
     v("selvportrett-akryl-framed-burnished-bronze-tray.jpg", "Selvportrett med Nordlands emblem", "24 × 30", "akryl på bomull", "", 2026),
+    v("selvportrett-23-26-staende-100x60-olje-pa-lin.jpg", "Selvportrett 23-26 stående", "100 × 60", "olje på lin", "", "2023–2026"),
   ]},
   { tittel: "Tidløse ikoner", bg: MIDDELS, verk: [
     v("maria-og-barn-04-framed-blackened-hot-rolled-steel.jpg", "Maria og barn I", "55 × 84", "egg tempera på MDF", "", 2023),
