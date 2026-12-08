@@ -90,3 +90,13 @@ body {
 @media (max-width: 700px) {
     .info-sentence.sitat p { font-size: 0.74rem; }
 }
+
+/* Ett verk alene i nederste rad: sentrert */
+.x-row-lower:has(> :only-child) {
+    grid-template-columns: 1fr;
+    width: 34%;
+}
+
+@media (max-width: 700px) {
+    .x-row-lower:has(> :only-child) { width: 52%; }
+}

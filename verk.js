@@ -45,7 +45,6 @@ const HOVEDLOP = [
     ],
     par: [
       v("d-d-jesus-framed-venetian-mecca-silver.jpg", "Død Jesus", "80 × 61", "akryl", "En detalj fra et Carpaccio-maleri som ikke ble glemt. Den fortjente å bli et eget bilde."),
-      v("charlie-kirk-the-martyr-framed-barbizon-walnut-gold-bead.jpg", "Charlie Kirk", "40 × 60", "olje", "Husket som en modig mann.")
     ]},
 ];
 
@@ -69,7 +68,7 @@ const SEKSJONER = [
     v("einar-furnes-framed-burnished-bronze-tray.jpg", "Portrett av min far", "60 × 40", "olje på lin", "Min far på studioet i Berlin.", 2026),
     v("selvportrett-akryl-framed-burnished-bronze-tray.jpg", "Selvportrett med Nordlands emblem", "24 × 30", "akryl på bomull", "", 2026),
   ]},
-  { tittel: "De hellige", bg: MIDDELS, verk: [
+  { tittel: "Tidløse ikoner", bg: MIDDELS, verk: [
     v("maria-og-barn-04-framed-blackened-hot-rolled-steel.jpg", "Maria og barn I", "55 × 84", "egg tempera på MDF", "", 2023),
     v("jomfrumadonna01-framed-architectural-satin-brass.jpg", "Maria og barn II", "55 × 84", "egg tempera på MDF", "", 2023),
     v("madonna-etter-raphael-30x40-olje-pa-panel.jpg", "Madonna, etter Raphael", "30 × 40", "olje på panel", "", 2023),
@@ -77,6 +76,7 @@ const SEKSJONER = [
     v("olav-den-hellige-50x70-akryl-pa-lerrett-2026.jpg", "Olav den hellige", "50 × 70", "akryl på lerret", "Han som kristnet Norge. For alltid.", 2026),
     v("reis-de-dode-50x70-akryl-pa-lerrett.jpg", "Reis de døde", "50 × 70", "akryl på lerret", "", 2026),
     v("st-michael-50x70-akryl-pa-lerrett.jpg", "St. Michael", "50 × 70", "akryl på lerret", "", 2026),
+    v("charlie-kirk-the-martyr-framed-barbizon-walnut-gold-bead.jpg", "Charlie Kirk", "40 × 60", "olje", "Husket som en modig mann."),
   ]},
 ];
 
