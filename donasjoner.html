@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="no">
 <head>
@@ -333,4 +333,96 @@
             <p>
                 Bidragene går til utstillinger, bokproduksjon og
                 kunstneriske ekspedisjoner.
-           
+            </p>
+
+            <p>
+                Bli en del av reisen.
+            </p>
+        </div>
+
+        <img
+            class="donation-signature"
+            src="images/dosen-signatur.png"
+            alt="Ørjan F. Døsen"
+        >
+
+    </main>
+
+    <script>
+        const donationForm = document.getElementById("donation-form");
+        const donationMessage = document.getElementById("donation-message");
+        const messageHeading = document.getElementById("message-heading");
+        const messageText = document.getElementById("message-text");
+
+        // Vis riktig melding når Stripe sender brukeren tilbake.
+        const urlParams = new URLSearchParams(window.location.search);
+        const paymentStatus = (urlParams.get("status") || "").trim().toLowerCase();
+
+        if (paymentStatus === "success") {
+            messageHeading.textContent = "Tusen takk for donasjonen!";
+            messageText.textContent =
+                "Betalingen er gjennomført. Ditt bidrag betyr mye for kommende kunstprosjekter. Takk for at du er en del av reisen.";
+
+            donationMessage.hidden = false;
+            donationForm.hidden = true;
+
+        } else if (paymentStatus === "cancelled") {
+            messageHeading.textContent = "Betalingen ble avbrutt";
+            messageText.textContent =
+                "Ingen betaling ble fullført. Du er hjertelig velkommen til å prøve igjen når det passer.";
+
+            donationMessage.hidden = false;
+        }
+
+        // Send betalingsinformasjonen til Stripe via nettstedets API.
+        donationForm.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            const submitButton = donationForm.querySelector(".donation-submit");
+            const originalButtonText = submitButton.textContent;
+
+            const amount = document.getElementById("donation-amount").value;
+            const frequency = donationForm.querySelector(
+                'input[name="frequency"]:checked'
+            ).value;
+
+            const donorName = document.getElementById("donor-name").value.trim();
+            const donorEmail = document.getElementById("donor-email").value.trim();
+
+            submitButton.disabled = true;
+            submitButton.textContent = "Vennligst vent …";
+
+            try {
+                const response = await fetch("/api/create-checkout-session", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        amount: amount,
+                        frequency: frequency,
+                        donor_name: donorName,
+                        donor_email: donorEmail
+                    })
+                });
+
+                const result = await response.json();
+
+                if (!response.ok || !result.url) {
+                    throw new Error(
+                        result.error || "Betalingen kunne ikke startes."
+                    );
+                }
+
+                window.location.href = result.url;
+
+            } catch (error) {
+                alert(error.message || "Noe gikk galt. Prøv igjen senere.");
+
+                submitButton.disabled = false;
+                submitButton.textContent = originalButtonText;
+            }
+        });
+    </script>
+</body>
+</html>
