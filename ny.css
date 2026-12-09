@@ -1,5 +1,5 @@
-/* ny.css lastes ETTER style.css og overstyrer det som må endres.
-   style.css kan stå urørt. */
+
+/* ny.css lastes ETTER style.css og overstyrer det som må endres. */
 
 :root {
     --bg: #f2f2f0;
@@ -17,6 +17,13 @@ body {
 .artwork-details { border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent); }
 .page-notes { border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent); margin-top: 14vh; }
 .lightbox { background: var(--bg); }
+
+/* Fire punkter i sidens avslutning */
+@media (min-width: 701px) {
+    .page-notes {
+        grid-template-columns: 1.2fr 0.8fr 1fr 0.8fr;
+    }
+}
 
 /* Rutenett: landskap, stilleben, tegninger */
 .grid-section {
@@ -99,4 +106,9 @@ body {
 
 @media (max-width: 700px) {
     .x-row-lower:has(> :only-child) { width: 52%; }
+}
+@media (min-width: 701px) {
+    .page-notes {
+        grid-template-columns: 1.2fr 0.8fr 1fr 0.8fr;
+    }
 }

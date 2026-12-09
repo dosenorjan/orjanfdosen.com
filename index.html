@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="no">
 <head>
@@ -11,7 +12,7 @@
     <!-- Privacy-friendly analytics by Plausible -->
     <script async src="https://plausible.io/js/pa-5T9kc93hVPlqg6MKq_qVN.js"></script>
     <script>
-      window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+      window.plausible=window.plausible||function(){(plausible.q=window.plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
       plausible.init()
     </script>
 </head>
@@ -19,20 +20,29 @@
 
     <main class="artist-page" id="side"></main>
 
-    <section class="page-notes" aria-label="Om, Døsen Forlag og offentliggjøringer">
+    <section class="page-notes" aria-label="Om, Døsen Forlag, offentliggjøringer og donasjoner">
         <div class="page-note">
             <h2>Om Ørjan F. Døsen</h2>
             <p>Den nordnorske maleren Ørjan F. Døsen (f. 1986) har en mastergrad fra Kunstakademie Düsseldorf og arbeider innenfor den europeiske kunsttradisjonen, med et eklektisk uttrykk som er hans eget. Han stilte ut over hele Tyskland før han debuterte i Norge som hovedutstiller på Festspillene Helgeland.</p>
             <a class="page-note-link" href="mailto:dosenorjan@gmail.com">dosenorjan@gmail.com</a>
         </div>
+
         <div class="page-note">
             <h2>Døsen Forlag</h2>
             <p>Bøker og utgivelser.</p>
             <a class="page-note-link" href="https://www.dosenforlag.com/">Besøk Døsen Forlag <span aria-hidden="true">↗</span></a>
         </div>
+
         <div class="page-note">
             <h2>Offentliggjøringer</h2>
+            
             <p class="announcement"><time datetime="2026-11-01">01.11.26</time> — Utgivelse av «DANNELSESREISEN»</p>
+        </div>
+
+        <div class="page-note">
+            <h2>Donasjoner</h2>
+            <p>Bidrag til fremtidige kunstprosjekter.</p>
+            <a class="page-note-link" href="donasjoner.html">Doner <span aria-hidden="true">↗</span></a>
         </div>
     </section>
 
@@ -47,7 +57,6 @@
     const TBASE = BASE + "Tegninger/";
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-    // Ett verk -> figure. Tomme felt hoppes over.
     function fig(w, cls = "", base = BASE, eager = false) {
         const detaljer = [w.mal && w.mal + " cm", w.teknikk, w.ar || ""].filter(Boolean).join(" · ");
         const avsnitt = (w.info || "").split("\n").filter(Boolean).map((t) => `<p>${esc(t)}</p>`).join("");
@@ -95,7 +104,6 @@
     }
     bygg();
 
-    // ---- lightbox, info-knapper (samme som før, men fungerer på alt som bygges) ----
     const lightbox = document.getElementById("lightbox");
     const lbImg = document.getElementById("lightbox-image");
     function openLightbox(a) {
@@ -123,7 +131,6 @@
     lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
 
-    // ---- bakgrunnen skifter mykt mens du scroller ----
     const zones = document.querySelectorAll("[data-bg]");
     const root = document.documentElement;
     let ticking = false;
