@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="no">
 <head>
@@ -161,6 +161,25 @@
             opacity: 0.65;
         }
 
+        .donation-message {
+            margin: 0 0 4rem;
+            padding: 1.5rem 0;
+            border-top: 1px solid rgba(91, 32, 32, 0.35);
+            border-bottom: 1px solid rgba(91, 32, 32, 0.35);
+            font-size: 1.15rem;
+            line-height: 1.7;
+        }
+
+        .donation-message h2 {
+            margin: 0 0 1rem;
+            font-size: 1.7rem;
+            font-weight: normal;
+        }
+
+        .donation-message p {
+            margin: 0;
+        }
+
         .donation-copy {
             max-width: 520px;
             font-size: 1.15rem;
@@ -202,6 +221,17 @@
         <a class="back-link" href="index.html">← Tilbake</a>
 
         <h1>Donasjoner</h1>
+
+        <div
+            class="donation-message"
+            id="donation-message"
+            role="status"
+            aria-live="polite"
+            hidden
+        >
+            <h2 id="message-heading"></h2>
+            <p id="message-text"></p>
+        </div>
 
         <form class="donation-form" id="donation-form">
 
@@ -312,54 +342,13 @@
 
     <script>
         const donationForm = document.getElementById("donation-form");
+        const donationMessage = document.getElementById("donation-message");
+        const messageHeading = document.getElementById("message-heading");
+        const messageText = document.getElementById("message-text");
 
-        donationForm.addEventListener("submit", async function(event) {
-            event.preventDefault();
+        const urlParams = new URLSearchParams(window.location.search);
+        const paymentStatus = urlParams.get("status");
 
-            if (!donationForm.reportValidity()) {
-                return;
-            }
-
-            const button = donationForm.querySelector(".donation-submit");
-
-            const donationData = {
-                amount: Number(document.getElementById("donation-amount").value),
-                frequency: donationForm.querySelector(
-                    'input[name="frequency"]:checked'
-                ).value,
-                donor_name: document.getElementById("donor-name").value.trim(),
-                donor_email: document.getElementById("donor-email").value.trim()
-            };
-
-            button.disabled = true;
-            button.textContent = "Sender videre …";
-
-            try {
-                const response = await fetch("/api/create-checkout-session", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify(donationData)
-                });
-
-                const result = await response.json();
-
-                if (!response.ok || !result.url) {
-                    throw new Error(
-                        result.error || "Kunne ikke opprette betalingen."
-                    );
-                }
-
-                window.location.href = result.url;
-
-            } catch (error) {
-                alert(error.message || "Noe gikk galt. Prøv igjen.");
-
-                button.disabled = false;
-                button.textContent = "Doner";
-            }
-        });
-    </script>
-</body>
-</html>
+        if (paymentStatus === "success") {
+            messageHeading.textContent = "Tusen takk for donasjonen!";
+           
