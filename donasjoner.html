@@ -170,6 +170,14 @@
             line-height: 1.7;
         }
 
+        .donation-message[hidden] {
+            display: none !important;
+        }
+
+        .donation-message:not([hidden]) {
+            display: block;
+        }
+
         .donation-message h2 {
             margin: 0 0 1rem;
             font-size: 1.7rem;
@@ -325,30 +333,4 @@
             <p>
                 Bidragene går til utstillinger, bokproduksjon og
                 kunstneriske ekspedisjoner.
-            </p>
-
-            <p>
-                Bli en del av reisen.
-            </p>
-        </div>
-
-        <img
-            class="donation-signature"
-            src="images/dosen-signatur.png"
-            alt="Ørjan F. Døsen"
-        >
-
-    </main>
-
-    <script>
-        const donationForm = document.getElementById("donation-form");
-        const donationMessage = document.getElementById("donation-message");
-        const messageHeading = document.getElementById("message-heading");
-        const messageText = document.getElementById("message-text");
-
-        const urlParams = new URLSearchParams(window.location.search);
-        const paymentStatus = urlParams.get("status");
-
-        if (paymentStatus === "success") {
-            messageHeading.textContent = "Tusen takk for donasjonen!";
            
