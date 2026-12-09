@@ -109,6 +109,8 @@ module.exports = async function handler(req, res) {
 
         const session = await stripeResponse.json();
 
+        console.log("Stripe livemode:", session.livemode);
+
         if (!stripeResponse.ok) {
             console.error("Stripe-feil:", session.error?.message);
 
