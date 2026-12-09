@@ -228,7 +228,7 @@
 
         <a class="back-link" href="index.html">← Tilbake</a>
 
-        <h1>Donasjoner</h1>
+        <h1 id="page-heading">Donasjoner</h1>
 
         <div
             class="donation-message"
@@ -353,8 +353,8 @@
         const donationMessage = document.getElementById("donation-message");
         const messageHeading = document.getElementById("message-heading");
         const messageText = document.getElementById("message-text");
+        const pageHeading = document.getElementById("page-heading");
 
-        // Vis riktig melding når Stripe sender brukeren tilbake.
         const urlParams = new URLSearchParams(window.location.search);
         const paymentStatus = (urlParams.get("status") || "").trim().toLowerCase();
 
@@ -365,6 +365,7 @@
 
             donationMessage.hidden = false;
             donationForm.hidden = true;
+            pageHeading.hidden = true;
 
         } else if (paymentStatus === "cancelled") {
             messageHeading.textContent = "Betalingen ble avbrutt";
@@ -374,7 +375,6 @@
             donationMessage.hidden = false;
         }
 
-        // Send betalingsinformasjonen til Stripe via nettstedets API.
         donationForm.addEventListener("submit", async function(event) {
             event.preventDefault();
 
