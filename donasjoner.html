@@ -390,7 +390,7 @@
             const donorEmail = document.getElementById("donor-email").value.trim();
 
             submitButton.disabled = true;
-            submitButton.textContent = "Vennligst vent …";
+            submitButton.textContent = DON("vent");
 
             try {
                 const response = await fetch("/api/create-checkout-session", {
@@ -409,20 +409,19 @@
                 const result = await response.json();
 
                 if (!response.ok || !result.url) {
-                    throw new Error(
-                        result.error || "Betalingen kunne ikke startes."
-                    );
+                    throw new Error(DON("feil_start"));
                 }
 
                 window.location.href = result.url;
 
             } catch (error) {
-                alert(error.message || "Noe gikk galt. Prøv igjen senere.");
+                alert(error.message === DON("feil_start") ? error.message : DON("feil_generell"));
 
                 submitButton.disabled = false;
                 submitButton.textContent = originalButtonText;
             }
         });
     </script>
+    <script src="donasjoner.js"></script>
 </body>
 </html>
