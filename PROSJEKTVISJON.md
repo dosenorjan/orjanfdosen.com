@@ -385,3 +385,125 @@ Det skal bygges en varig digital struktur som:
 **Arkivet er fundamentet. Formidlingen bygger relasjoner. Markedet skaper muligheter. Kunstnerskapet er sentrum.**
 
 Dette er den grunnleggende arkitekturen for det digitale kunstnerskapet til Ørjan F. Døsen.
+
+## 13. Pris-, salgs- og fraktmodell
+
+Markedsfunksjonen skal være integrert i kunstarkivet, men skal ikke gjøre nettstedet til en ordinær nettbutikk. Kunstneren skal ha full kontroll over priser, salgsform, tilgjengelighet og hvilke markedsopplysninger som publiseres.
+
+### Pris per verk
+
+Hvert verk skal kunne ha egne kommersielle opplysninger:
+
+- `valuta`: ISO-valutakode, for eksempel EUR, NOK, GBP eller USD.
+- `belop`: gjeldende pris i verkets valgte valuta.
+- `salgsform`: direkte kjøp, forespørsel eller ikke til salgs.
+- `prisstatus`: fast pris, pris på forespørsel eller ikke offentlig pris.
+- `sistEndret`: tidspunkt for siste endring.
+
+Valuta og pris bestemmes per verk. Valuta skal ikke automatisk skifte bare fordi en besøkende kommer fra et annet land. Eventuell senere visning av omregnet referansepris må være tydelig merket som veiledende og må ikke endre verkets faktiske pris.
+
+Pris skal være enkel å endre gjennom en privat administrasjonsløsning. Kunstneren skal ikke måtte redigere JavaScript eller GitHub for å justere en pris.
+
+### Prishistorikk og salgspris
+
+Gjeldende pris og historiske priser skal holdes adskilt.
+
+Hver prisendring skal legges til som en ny historisk oppføring med:
+
+- tidligere og ny pris,
+- valuta,
+- dato/tid,
+- eventuell intern begrunnelse eller notat.
+
+Historiske oppføringer skal ikke overskrives når prisen endres.
+
+Faktisk oppnådd salgspris registreres separat fra prisantydning og tidligere listepris. En gjennomført handel skal kunne dokumenteres med:
+
+- salgsdato,
+- faktisk beløp og valuta,
+- salgsform/kanal (direkte salg, galleri, auksjon eller annet),
+- verk og eventuelt konkret opplagseksemplar,
+- relevante ordre- og dokumentasjonsreferanser.
+
+Forespørsler, prisantydninger, reservasjoner og usolgte verk er ikke gjennomførte salg og skal aldri telles som omsetning.
+
+### Salgsform etter verkstype
+
+- Papirarbeider som er egnet for direkte salg, kan ha fast pris og direkte kjøpsmulighet.
+- Malerier formidles gjennom forespørsel. Forespørselen er ikke en ordre eller en bekreftet handel.
+- Kunstneren kan overstyre salgsformen for hvert enkelt verk.
+- Solgte verk og eksemplarer forblir synlige i arkivet, men skal ikke lenger kunne kjøpes.
+
+For unike verk og individuelle opplagseksemplarer må tilgjengelighet beskyttes mot dobbeltkjøp. En reservasjon kan opprettes når en kjøpsflyt starter, men salgsstatus settes først som solgt når betaling og ordre er bekreftet. Reservasjoner må utløpe kontrollert dersom betaling ikke fullføres.
+
+### Intern og offentlig markedsdokumentasjon
+
+Arkivet skal være den autoritative interne kilden for dokumenterte salg og prisutvikling.
+
+Det skilles mellom:
+
+1. Internt markedsarkiv med alle bekreftede salg og nødvendige transaksjonsopplysninger.
+2. Offentlig markedsdokumentasjon som kunstneren selv velger å publisere.
+
+Offentlig presentasjon skal være nøktern og redaksjonelt kontrollert. Den skal ikke bruke topplister, kunstig knapphet, nedtellinger eller aggressiv salgsretorikk.
+
+Bare dokumenterte, gjennomførte salg kan omtales som oppnådde priser. Prisantydninger og usolgte verk skal ikke fremstilles som markedsresultater. Kjøpernes personopplysninger skal ikke publiseres.
+
+Når markedsresultater presenteres, bør det fremgå om beløpet er brutto salgspris eller netto utbetaling, og hvilken valuta og dato som gjelder. Eventuell omregning til en felles sammenligningsvaluta må merkes med kursdato og som beregnet verdi.
+
+### Frakt og levering av papirarbeider
+
+Internasjonal levering skal støttes. DHL fra Tyskland er valgt som utgangspunkt for fraktmodellen, med avsendersted Berlin som foreløpig operativ forutsetning.
+
+Fraktkostnad skal vises separat fra kunstverkets pris. Kunden skal se totalbeløpet før betaling.
+
+Første versjon kan bruke en vedlikeholdbar fraktmatrise med:
+
+- destinasjonssoner/land,
+- emballasje- og størrelsesklasse,
+- emballert vekt og dimensjoner,
+- aktuell DHL-tjeneste,
+- fraktpris og eventuell tilleggsdekning.
+
+Rullet levering er standard for papirarbeider som tåler det. Flate arbeider skal kunne velges når papir, teknikk, overflate eller format tilsier det. Hvert verk skal kunne ha egne emballasjeopplysninger. Frakt skal beregnes etter ferdig emballert forsendelse, ikke bare verkets mål.
+
+DHLs gjeldende vilkår, formatgrenser, landdekning, priser og forsikringsgrenser må kontrolleres før fraktmatrisen settes i produksjon. Standard transportdekning må ikke forveksles med full forsikring av et kunstverks verdi. Toll, importavgifter, eksportdokumentasjon og MVA må håndteres korrekt og kommuniseres tydelig. Det skal ikke loves levering eller forsikringsdekning som ikke er bekreftet.
+
+### Betalingsflyt og ordre
+
+Direkte kjøp av papirarbeider skal bruke Stripe Checkout med engangsbetaling. Nettstedets eksisterende donasjonsflyt skal bevares og ikke brytes av kunstsalget.
+
+Pris, valuta, frakt og ordrelinjer skal beregnes og kontrolleres på serveren fra autoritative arkiv-/ordredata. Nettleseren skal aldri få bestemme beløpet som belastes.
+
+Før Checkout opprettes, skal systemet registrere en ordreoperasjon og sikre at riktig verk/eksemplar ikke allerede er solgt eller reservert av en annen kunde. Gjentatte forespørsler må være idempotente. Stripe-webhooks skal signaturverifiseres, duplikater håndteres trygt, og betaling skal bare regnes som gjennomført når Stripe bekrefter dette. En retur til en takkeside er ikke i seg selv betalingsbekreftelse.
+
+Ordren skal lagre et øyeblikksbilde av verkstittel, pris, valuta, frakt, totalbeløp og leveringsopplysninger slik de var ved kjøpet. Senere prisendringer skal ikke endre historiske ordre.
+
+### Privat administrasjon
+
+En fremtidig privat administrasjonsside skal gjøre det mulig å:
+
+- søke opp verk og opplagseksemplarer,
+- endre pris og valuta,
+- velge salgsform og prisstatus,
+- endre tilgjengelighet med bekreftelse,
+- velge frakt-/emballasjeklasse,
+- se prisendringer, ordre og dokumenterte salg,
+- registrere salg som har skjedd utenfor nettstedet.
+
+Administrasjonen må ha tilgangskontroll. Pris- og statusendringer skal loggføres. Kritiske handlinger som å markere et verk solgt eller frigjøre en reservasjon må være sporbare.
+
+### Før produksjonssetting
+
+Før direkte kjøp åpnes, må følgende avklares og testes:
+
+- hvilke land som faktisk skal kunne bestille,
+- hvilke valutaer og betalingsmetoder som skal tilbys,
+- DHL-priser og emballasjemål for reelle verk,
+- forsikring, toll, eksport og import,
+- MVA-/skattebehandling og nødvendig ordredokumentasjon,
+- personvern og lagring av kundedata,
+- ordre-, kansellerings-, refusjons- og returprosesser.
+
+Ingen priser, fraktbeløp, avgiftsregler, tilgjengelighetsstatuser eller salgsresultater skal fylles inn med antakelser.
+
