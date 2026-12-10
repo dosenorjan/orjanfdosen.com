@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="no">
 <head>
@@ -18,31 +17,36 @@
 </head>
 <body>
 
+    <nav class="sprak" aria-label="Språk / Language / Sprache">
+        <button type="button" data-lang="no">NO</button>
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="de">DE</button>
+    </nav>
+
     <main class="artist-page" id="side"></main>
 
     <section class="page-notes" aria-label="Om, Døsen Forlag, offentliggjøringer og donasjoner">
         <div class="page-note">
-            <h2>Om Ørjan F. Døsen</h2>
-            <p>Den nordnorske maleren Ørjan F. Døsen (f. 1986) har en mastergrad fra Kunstakademie Düsseldorf og arbeider innenfor den europeiske kunsttradisjonen, med et eklektisk uttrykk som er hans eget. Han stilte ut over hele Tyskland før han debuterte i Norge som hovedutstiller på Festspillene Helgeland.</p>
+            <h2 data-t="om_h">Om Ørjan F. Døsen</h2>
+            <p data-t="om_p">Den nordnorske maleren Ørjan F. Døsen (f. 1986) har en mastergrad fra Kunstakademie Düsseldorf og arbeider innenfor den europeiske kunsttradisjonen, med et eklektisk uttrykk som er hans eget. Han stilte ut over hele Tyskland før han debuterte i Norge som hovedutstiller på Festspillene Helgeland.</p>
             <a class="page-note-link" href="mailto:dosenorjan@gmail.com">dosenorjan@gmail.com</a>
         </div>
 
         <div class="page-note">
-            <h2>Døsen Forlag</h2>
-            <p>Bøker og utgivelser.</p>
-            <a class="page-note-link" href="https://www.dosenforlag.com/">Besøk Døsen Forlag <span aria-hidden="true">↗</span></a>
+            <h2 data-t="forlag_h">Døsen Forlag</h2>
+            <p data-t="forlag_p">Bøker og utgivelser.</p>
+            <a class="page-note-link" href="https://www.dosenforlag.com/"><span data-t="forlag_l">Besøk Døsen Forlag</span> <span aria-hidden="true">↗</span></a>
         </div>
 
         <div class="page-note">
-            <h2>Offentliggjøringer</h2>
-            
-            <p class="announcement"><time datetime="2026-11-01">01.11.26</time> — Utgivelse av «DANNELSESREISEN»</p>
+            <h2 data-t="off_h">Offentliggjøringer</h2>
+            <p class="announcement"><time datetime="2026-11-01">01.11.26</time> — <span data-t="kunngjoring">Utgivelse av «DANNELSESREISEN»</span></p>
         </div>
 
         <div class="page-note">
-            <h2>Donasjoner</h2>
-            <p>Bidrag til fremtidige kunstprosjekter.</p>
-            <a class="page-note-link" href="donasjoner.html">Doner <span aria-hidden="true">↗</span></a>
+            <h2 data-t="don_h">Donasjoner</h2>
+            <p data-t="don_p">Bidrag til fremtidige kunstprosjekter.</p>
+            <a class="page-note-link" href="donasjoner.html"><span data-t="don_l">Doner</span> <span aria-hidden="true">↗</span></a>
         </div>
     </section>
 
@@ -52,22 +56,51 @@
 
     <script src="verk.js"></script>
     <script src="tegninger.js"></script>
+    <script src="oversettelser.js"></script>
     <script>
     const BASE = "images/Nyttdesign/";
     const TBASE = BASE + "Tegninger/";
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
+    // ---------- språk ----------
+    const SPRAK = ["no", "en", "de"];
+    const OV = typeof OVERSETTELSER !== "undefined" ? OVERSETTELSER : { ui: {}, sek: {}, teknikk: {}, verk: {} };
+    let LANG = "no";
+    try {
+        const p = new URLSearchParams(location.search).get("lang");
+        const s = localStorage.getItem("lang");
+        LANG = SPRAK.includes(p) ? p : SPRAK.includes(s) ? s : "no";
+    } catch (e) {}
+
+    const ui = (k) => (OV.ui[LANG] || {})[k];
+    const infoTekst = () => (LANG === "no" ? "info" : ui("info") || "info");
+
+    // Viser et verk på valgt språk. Mangler oversettelse, brukes norsk.
+    function visning(w) {
+        if (LANG === "no") return { tittel: w.tittel, info: w.info || "", kilde: w.kilde || "", teknikk: w.teknikk, mal: w.mal };
+        const o = (OV.verk[w.tittel] || {})[LANG] || [];
+        return {
+            tittel: o[0] || w.tittel,
+            info: o[1] !== undefined ? o[1] : w.info || "",
+            kilde: o[2] !== undefined ? o[2] : w.kilde || "",
+            teknikk: (OV.teknikk[w.teknikk] || {})[LANG] || w.teknikk,
+            mal: LANG === "en" ? (w.mal || "").replace(",", ".") : w.mal
+        };
+    }
+    const sekTittel = (t) => (LANG === "no" ? t : (OV.sek[t] || {})[LANG] || t);
+
     function fig(w, cls = "", base = BASE, eager = false) {
-        const detaljer = [w.mal && w.mal + " cm", w.teknikk, w.ar || ""].filter(Boolean).join(" · ");
-        const avsnitt = (w.info || "").split("\n").filter(Boolean).map((t) => `<p>${esc(t)}</p>`).join("");
-        const kilde = w.kilde ? `<small>${esc(w.kilde)}</small>` : "";
+        const v = visning(w);
+        const detaljer = [v.mal && v.mal + " cm", v.teknikk, w.ar || ""].filter(Boolean).join(" · ");
+        const avsnitt = v.info.split("\n").filter(Boolean).map((t) => `<p>${esc(t)}</p>`).join("");
+        const kilde = v.kilde ? `<small>${esc(v.kilde)}</small>` : "";
         const harInfo = avsnitt || detaljer;
         return `<figure class="artwork-card ${cls}">
-            <img class="artwork" src="${base}${encodeURI(w.fil)}" alt="${esc(w.tittel)}" ${eager ? "" : 'loading="lazy"'} decoding="async">
+            <img class="artwork" src="${base}${encodeURI(w.fil)}" alt="${esc(v.tittel)}" ${eager ? "" : 'loading="lazy"'} decoding="async">
             <figcaption>
-                <div class="artwork-meta"><h2>${esc(w.tittel)}</h2>${harInfo ? '<button class="info-toggle" type="button" aria-expanded="false">info</button>' : ""}</div>
+                <div class="artwork-meta"><h2>${esc(v.tittel)}</h2>${harInfo ? `<button class="info-toggle" type="button" aria-expanded="false">${esc(infoTekst())}</button>` : ""}</div>
                 ${harInfo ? `<div class="artwork-info" aria-hidden="true">
-                    ${avsnitt || kilde ? `<div class="info-sentence${w.kilde ? ' sitat' : ''}">${avsnitt}${kilde}</div>` : ""}
+                    ${avsnitt || kilde ? `<div class="info-sentence${v.kilde ? " sitat" : ""}">${avsnitt}${kilde}</div>` : ""}
                     ${detaljer ? `<div class="artwork-details">${esc(detaljer)}</div>` : ""}
                 </div>` : ""}
             </figcaption></figure>`;
@@ -97,13 +130,42 @@
         }
         seksjoner.forEach((s) => {
             h += `<section class="grid-section" data-bg="${s.bg}">
-                <h2 class="seksjon-tittel">${esc(s.tittel)}</h2>
+                <h2 class="seksjon-tittel">${esc(sekTittel(s.tittel))}</h2>
                 <div class="grid">${s.verk.map((w) => fig(w, "", s.base || BASE)).join("")}</div></section>`;
         });
         document.getElementById("side").innerHTML = h;
     }
-    bygg();
 
+    // Faste tekster i index.html. Norsk original lagres første gang.
+    function oversettStatisk() {
+        document.querySelectorAll("[data-t]").forEach((el) => {
+            if (el.dataset.no === undefined) el.dataset.no = el.innerHTML;
+            const t = LANG === "no" ? undefined : ui(el.dataset.t);
+            el.innerHTML = t !== undefined ? t : el.dataset.no;
+        });
+        document.documentElement.lang = LANG;
+        document.querySelectorAll(".sprak button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === LANG)));
+    }
+
+    let zones = [];
+    function oppdaterSider() {
+        bygg();
+        oversettStatisk();
+        zones = document.querySelectorAll("[data-bg]");
+    }
+
+    document.querySelector(".sprak").addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (!b || b.dataset.lang === LANG) return;
+        LANG = b.dataset.lang;
+        try { localStorage.setItem("lang", LANG); } catch (err) {}
+        const y = window.scrollY;
+        oppdaterSider();
+        window.scrollTo(0, y);
+        updateBackground();
+    });
+
+    // ---------- lightbox og info-knapper ----------
     const lightbox = document.getElementById("lightbox");
     const lbImg = document.getElementById("lightbox-image");
     function openLightbox(a) {
@@ -125,13 +187,13 @@
             btn.setAttribute("aria-expanded", String(!open));
             info.setAttribute("aria-hidden", String(open));
             info.classList.toggle("is-open", !open);
-            btn.textContent = open ? "info" : "info −";
+            btn.textContent = open ? infoTekst() : infoTekst() + " −";
         }
     });
     lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
 
-    const zones = document.querySelectorAll("[data-bg]");
+    // ---------- bakgrunnen skifter mykt mens du scroller ----------
     const root = document.documentElement;
     let ticking = false;
     function isDark(hex) {
@@ -149,6 +211,8 @@
     }
     window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(updateBackground); } }, { passive: true });
     window.addEventListener("resize", updateBackground);
+
+    oppdaterSider();
     updateBackground();
     </script>
 </body>
