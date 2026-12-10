@@ -41,6 +41,8 @@ form .primary-button { margin-top: .8rem; }
 .artwork-title { min-width: 0; }
 .artwork-title strong { display: block; font-size: .98rem; font-weight: normal; }
 .artwork-title small { display: block; margin-top: .3rem; font-size: .68rem; line-height: 1.4; opacity: .55; overflow-wrap: anywhere; }
+.publication-field { display: flex; align-items: center; gap: .55rem; margin-top: .65rem; font-size: .72rem; opacity: .85; }
+.publication-field select { width: auto; max-width: 100%; padding: .45rem .5rem; font-size: .78rem; }
 .artwork-kind { font-size: .75rem; opacity: .7; }
 .row-fields { display: contents; }
 .row-fields select, .row-fields input { width: 100%; padding: .65rem .5rem; font-size: .82rem; }
