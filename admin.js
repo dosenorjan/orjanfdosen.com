@@ -47,9 +47,9 @@
       (group.trio || []).forEach(function (w) { add(w, "maleri"); });
       (group.par || []).forEach(function (w) { add(w, "maleri"); });
     }
-    (window.HOVEDLOP || []).forEach(addGroup);
-    (window.SEKSJONER || []).forEach(addGroup);
-    (window.TEGNINGER || []).forEach(function (w) { add(w, "papirarbeid"); });
+    (typeof HOVEDLOP !== "undefined" ? HOVEDLOP : []).forEach(addGroup);
+    (typeof SEKSJONER !== "undefined" ? SEKSJONER : []).forEach(addGroup);
+    (typeof TEGNINGER !== "undefined" ? TEGNINGER : []).forEach(function (w) { add(w, "papirarbeid"); });
     return Array.from(works.values());
   }
 
