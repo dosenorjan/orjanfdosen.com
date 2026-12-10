@@ -190,6 +190,30 @@ Et utsolgt opplag skal fortsatt være synlig i arkivet.
 
 Historiske salgsopplysninger skal ikke overskrive eller ødelegge verkets øvrige dokumentasjon.
 
+### Struktur i datamodellen
+
+Datamodellen skiller mellom verkets felles dokumentasjon og historikken til hvert enkelt eksemplar.
+
+**På verk-nivå** ligger følgende arkivfelt:
+
+- `utstillinger`: utstillinger verket har deltatt i.
+- `publikasjoner`: bøker, kataloger og andre publikasjoner der verket er omtalt eller gjengitt.
+- `dokumentasjon`: relevante dokumenter og referanser.
+- `notater`: interne arkivnotater.
+
+**På eksemplar-nivå** ligger:
+
+- `nummer`: eksemplarets nummer i opplaget.
+- `status`: nåværende status. Nye eksemplarer starter med status `ukjent`.
+- `proveniens`: dokumentert eierskapshistorikk.
+- `historikk`: hendelser knyttet til det konkrete eksemplaret.
+
+Proveniens og historikk skal knyttes til riktig eksemplar når et verk finnes i flere eksemplarer. Et unikt originalverk har ett eksemplar og bruker derfor samme struktur.
+
+Opplysningene registreres først når de er bekreftet. Tomme lister betyr at informasjon ikke er registrert – ikke at historikk eller eierskap mangler.
+
+I koden ligger denne strukturen i `verk.js`, gjennom `lagVerksarkiv()`, `v()` og `lagEksemplarer()`. Arkivfeltene er foreløpig interne data og skal ikke påvirke den offentlige visningen.
+
 ## 7. Auksjoner og samfunnsformål
 
 På sikt skal infrastrukturen kunne støtte auksjoner. Dette gjelder både ordinære auksjoner og veldedighetsauksjoner.
