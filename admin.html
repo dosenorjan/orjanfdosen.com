@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Privat arkiv – Ørjan F. Døsen</title>
+  <link rel="stylesheet" href="admin.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="verk.js"></script>
+  <script defer src="tegninger.js"></script>
+  <script defer src="admin.js"></script>
+</head>
+<body>
+  <main class="admin-shell">
+    <header class="admin-header">
+      <a href="index.html" class="back-link">← orjanfdosen.com</a>
+      <p class="eyebrow">Privat administrasjon</p>
+      <h1>Kunstarkiv</h1>
+      <p class="intro">Administrer verk, priser, valuta og salgsform. Opplysningene her er ikke synlige for besøkende før de eventuelt kobles til den offentlige samlingen.</p>
+    </header>
+
+    <section id="login-panel" class="panel">
+      <h2>Logg inn</h2>
+      <form id="login-form">
+        <label for="email">E-postadresse</label>
+        <input id="email" name="email" type="email" autocomplete="username" required>
+        <label for="password">Passord</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button type="submit" class="primary-button">Logg inn</button>
+      </form>
+      <p id="login-message" class="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="admin-panel" hidden>
+      <div class="toolbar">
+        <div>
+          <p class="eyebrow">Innlogget administrasjon</p>
+          <p id="signed-in-user" class="signed-in-user"></p>
+        </div>
+        <button id="sign-out" class="quiet-button" type="button">Logg ut</button>
+      </div>
+
+      <section class="panel catalog-panel">
+        <div class="section-heading">
+          <div>
+            <h2>Verksregister</h2>
+            <p>Importer verkene som allerede finnes i den offentlige katalogen.</p>
+          </div>
+          <button id="import-catalog" class="primary-button" type="button">Synkroniser verk</button>
+        </div>
+        <p id="catalog-message" class="message" role="status" aria-live="polite"></p>
+        <div class="filters">
+          <label for="search">Søk i verk</label>
+          <input id="search" type="search" placeholder="Søk på tittel …">
+          <label for="type-filter">Type</label>
+          <select id="type-filter">
+            <option value="alle">Alle verk</option>
+            <option value="maleri">Malerier</option>
+            <option value="papirarbeid">Papirarbeider</option>
+          </select>
+        </div>
+        <div id="artwork-list" class="artwork-list">
+          <p class="muted">Laster verksregister …</p>
+        </div>
+      </section>
+      <footer class="admin-footer">Privat arkiv · orjanfdosen.com</footer>
+    </section>
+  </main>
+</body>
+</html>
