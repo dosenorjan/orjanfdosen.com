@@ -176,11 +176,13 @@
     const amountValue = amountText === "" ? null : Number(amountText);
     const currency = row.querySelector(".currency").value;
     const salesForm = row.querySelector(".sales-form").value;
+    const publicationStatus = row.querySelector(".publication-status").value;
 
     if (amountValue !== null && (!Number.isFinite(amountValue) || amountValue <= 0)) {
       setMessage(catalogMessage, "En pris må være større enn null, eller stå tom.", true);
       return;
     }
+
     const payload = {
       artwork_id: id,
       amount: amountValue === null ? null : Math.round(amountValue * 100),
@@ -188,20 +190,45 @@
       sales_form: salesForm
     };
     const old = current.price;
-    if (old && old.amount === payload.amount && old.currency === currency && old.sales_form === salesForm) {
+    const priceChanged = !old ||
+      old.amount !== payload.amount ||
+      old.currency !== currency ||
+      old.sales_form !== salesForm;
+    const statusChanged = (current.work.publication_status || "draft") !== publicationStatus;
+
+    if (!priceChanged && !statusChanged) {
       setMessage(catalogMessage, "Ingen endringer å lagre for «" + current.work.title + "».", false);
       return;
     }
 
     const button = row.querySelector(".save-button");
     button.disabled = true;
-    const result = await db.from("artwork_prices").upsert(payload, { onConflict: "artwork_id" });
-    button.disabled = false;
-    if (result.error) {
-      setMessage(catalogMessage, "Kunne ikke lagre «" + current.work.title + "»: " + result.error.message, true);
-      return;
+
+    if (statusChanged) {
+      const statusResult = await db.from("artworks")
+        .update({ publication_status: publicationStatus })
+        .eq("id", id);
+      if (statusResult.error) {
+        button.disabled = false;
+        setMessage(catalogMessage, "Kunne ikke lagre publiseringsstatus for «" + current.work.title + "»: " + statusResult.error.message, true);
+        return;
+      }
+      current.work.publication_status = publicationStatus;
     }
-    current.price = Object.assign({}, payload, { updated_at: new Date().toISOString() });
+
+    if (priceChanged) {
+      const priceResult = await db.from("artwork_prices").upsert(payload, { onConflict: "artwork_id" });
+      if (priceResult.error) {
+        button.disabled = false;
+        setMessage(catalogMessage, statusChanged
+          ? "Publiseringsstatus ble lagret, men prisen feilet for «" + current.work.title + "»: " + priceResult.error.message
+          : "Kunne ikke lagre «" + current.work.title + "»: " + priceResult.error.message, true);
+        return;
+      }
+      current.price = Object.assign({}, payload, { updated_at: new Date().toISOString() });
+    }
+
+    button.disabled = false;
     setMessage(catalogMessage, "Endringene for «" + current.work.title + "» er lagret.", false);
   }
 
