@@ -1,17 +1,32 @@
 // ============================================================
 // VERKLISTE. Ett verk = én linje: v("fil", "Tittel", "mål h × b", "teknikk", "infosetning", år)
-// Valgfritt: kilde og utgave kan legges til som 7. og 8. argument.
-// Utgaveopplysninger er arkivdata; de endrer ikke visningen på nettsiden.
+// Valgfritt: kilde, utgave og arkivdata kan legges til som 7., 8. og 9. argument.
+// Arkivfeltene er interne data og endrer ikke visningen på nettsiden.
 // Bildene ligger i images/Nyttdesign/
 // ============================================================
 
-const v = (fil, tittel, mal = "", teknikk = "", info = "", ar = 0, kilde = "", utgave = null) =>
-  ({ fil, tittel, mal, teknikk, info, ar, kilde, utgave });
+// Verkshistorikk og proveniens registreres først når opplysningene er kjent.
+// Tomme lister er bevisst: vi skal aldri fylle arkivet med antakelser.
+const lagVerksarkiv = (data = {}) => ({
+  utstillinger: data.utstillinger || [],
+  publikasjoner: data.publikasjoner || [],
+  dokumentasjon: data.dokumentasjon || [],
+  notater: data.notater || []
+});
 
-// Utgavemodell: ett verk kan ha et opplag med individuelt nummererte eksemplarer.
-// Status/tilgjengelighet legges først inn på det enkelte eksemplaret når den er kjent.
+const v = (fil, tittel, mal = "", teknikk = "", info = "", ar = 0, kilde = "", utgave = null, arkiv = null) =>
+  ({ fil, tittel, mal, teknikk, info, ar, kilde, utgave, arkiv: lagVerksarkiv(arkiv || {}) });
+
+// Hvert eksemplar har egen status, proveniens og historikk.
+// Status kan blant annet være: ukjent, tilgjengelig, solgt, reservert,
+// utlånt, ikke_til_salgs eller arkivert. Status settes bare når den er bekreftet.
 const lagEksemplarer = (opplag) =>
-  Array.from({ length: opplag }, (_, i) => ({ nummer: i + 1 }));
+  Array.from({ length: opplag }, (_, i) => ({
+    nummer: i + 1,
+    status: "ukjent",
+    proveniens: [],
+    historikk: []
+  }));
 
 const UTGAVE_ORIGINAL_1_1 = {
   type: "original",
