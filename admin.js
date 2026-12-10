@@ -81,7 +81,7 @@
   async function loadArtworks() {
     artworkList.innerHTML = '<p class="muted">Henter verk …</p>';
     const a = await db.from("artworks")
-      .select("id,title,work_type,image_file,medium,dimensions,year_label")
+      .select("id,title,work_type,image_file,medium,dimensions,year_label,publication_status")
       .order("title");
     if (a.error) {
       artworkList.innerHTML = "";
@@ -124,7 +124,14 @@
       const form = p.sales_form || (w.work_type === "maleri" ? "foresporsel" : "direkte_kjop");
       const kindLabel = w.work_type === "maleri" ? "Maleri" : "Papirarbeid";
       return '<article class="artwork-row" data-id="' + escapeHtml(w.id) + '">' +
-        '<div class="artwork-title"><strong>' + escapeHtml(w.title) + '</strong><small>' + escapeHtml(w.id) + '</small></div>' +
+        '<div class="artwork-title"><strong>' + escapeHtml(w.title) + '</strong><small>' + escapeHtml(w.id) + '</small>' +
+          '<label class="publication-field">Publisering' +
+            '<select class="publication-status" aria-label="Publiseringsstatus for ' + escapeHtml(w.title) + '">' +
+              '<option value="draft"' + ((w.publication_status || "draft") === "draft" ? " selected" : "") + '>Utkast</option>' +
+              '<option value="published"' + (w.publication_status === "published" ? " selected" : "") + '>Offentlig</option>' +
+              '<option value="private"' + (w.publication_status === "private" ? " selected" : "") + '>Privat arkiv</option>' +
+            '</select>' +
+          '</label></div>' +
         '<div class="artwork-kind">' + kindLabel + '</div>' +
         '<div class="row-fields">' +
           '<select class="sales-form" aria-label="Salgsform for ' + escapeHtml(w.title) + '">' +
