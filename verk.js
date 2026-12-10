@@ -1,11 +1,37 @@
 // ============================================================
-// VERKLISTE. Ett verk = én linje:  v("fil", "Tittel", "mål h × b", "teknikk", "infosetning", år)
-// Tomme felt ("" eller 0) hoppes over på siden.
+// VERKLISTE. Ett verk = én linje: v("fil", "Tittel", "mål h × b", "teknikk", "infosetning", år)
+// Valgfritt: kilde og utgave kan legges til som 7. og 8. argument.
+// Utgaveopplysninger er arkivdata; de endrer ikke visningen på nettsiden.
 // Bildene ligger i images/Nyttdesign/
 // ============================================================
 
-const v = (fil, tittel, mal = "", teknikk = "", info = "", ar = 0, kilde = "") =>
-  ({ fil, tittel, mal, teknikk, info, ar, kilde });
+const v = (fil, tittel, mal = "", teknikk = "", info = "", ar = 0, kilde = "", utgave = null) =>
+  ({ fil, tittel, mal, teknikk, info, ar, kilde, utgave });
+
+// Utgavemodell: ett verk kan ha et opplag med individuelt nummererte eksemplarer.
+// Status/tilgjengelighet legges først inn på det enkelte eksemplaret når den er kjent.
+const lagEksemplarer = (opplag) =>
+  Array.from({ length: opplag }, (_, i) => ({ nummer: i + 1 }));
+
+const UTGAVE_ORIGINAL_1_1 = {
+  type: "original",
+  opplag: 1,
+  eksemplarer: lagEksemplarer(1)
+};
+
+const UTGAVE_TRESNITT_20 = {
+  type: "tresnitt",
+  opplag: 20,
+  eksemplarer: lagEksemplarer(20)
+};
+
+// Brukes når et digitalt trykk får fastsatt sitt individuelle opplag.
+// La opplag stå null inntil størrelsen er bestemt.
+const digitaltTrykkUtgave = (opplag = null) => ({
+  type: "digitalt_trykk",
+  opplag,
+  eksemplarer: Number.isInteger(opplag) && opplag > 0 ? lagEksemplarer(opplag) : []
+});
 
 // Tre valører. BYTT disse tre til dine egne fargekoder.
 const LYS = "#f2f2f0", MIDDELS = "#d9d9d6", MORK = "#8f8f8c";
