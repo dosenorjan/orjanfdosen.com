@@ -168,7 +168,7 @@ async function sendConfirmation({ email, name, amount, currency, frequency, date
             "Idempotency-Key": `donation-confirmation-${reference}`
         },
         body: JSON.stringify({
-            from: "Ørjan F. Døsen <donasjoner_noreply@orjanfdosen.com>",
+            from: "Ørjan F. Døsen <donasjoner@orjanfdosen.com>",
             to: [email],
             reply_to: "dosenorjan@gmail.com",
             subject,
