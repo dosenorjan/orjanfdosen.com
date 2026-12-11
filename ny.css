@@ -199,3 +199,38 @@ body {
 .artwork-detail-link { display: inline-block; margin-top: 0.75rem; color: inherit; font-size: 0.68rem; text-decoration: none; opacity: 0.55; transition: opacity 0.2s ease; }
 .artwork-detail-link:hover, .artwork-detail-link:focus-visible { opacity: 1; }
 @media (max-width: 700px) { .artwork-detail { width: 88vw; padding: 12vh 0 9vh; } .artwork-detail-back { margin-bottom: 5vh; } .artwork-detail-layout { grid-template-columns: 1fr; gap: 2rem; } .artwork-detail-image { max-height: none; } .artwork-detail-copy { padding-top: 0; } .artwork-detail-kicker { margin-bottom: 1rem; } .artwork-detail-copy h1 { margin-bottom: 1.3rem; } }
+
+
+/* Diskré snarvei til informasjonen nederst på siden */
+.info-nav {
+    position: fixed;
+    top: max(0.9rem, env(safe-area-inset-top, 0px));
+    left: 1rem;
+    z-index: 900;
+    display: inline-block;
+    padding: 0.48rem 0.7rem;
+    border-radius: 999px;
+    color: inherit;
+    background: color-mix(in srgb, var(--bg) 72%, transparent);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    opacity: 0.58;
+    transition: opacity 0.2s ease;
+}
+
+.info-nav:hover,
+.info-nav:focus-visible {
+    opacity: 1;
+    outline-offset: 3px;
+}
+
+#sideinfo {
+    scroll-margin-top: 2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .info-nav { transition: none; }
+}
