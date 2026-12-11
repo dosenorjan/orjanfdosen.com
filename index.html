@@ -196,6 +196,18 @@
         const detaljer = [vdata.mal ? vdata.mal + " cm" : "", vdata.teknikk || "", w.ar ? String(w.ar) : ""].filter(Boolean).join(" · ");
         const avsnitt = (vdata.info || "").split("\n").filter(Boolean).map((t) => "<p>" + esc(t) + "</p>").join("");
         const kilde = vdata.kilde ? '<p class="artwork-detail-source">' + esc(vdata.kilde) + "</p>" : "";
+        const historikk = (w.arkiv && Array.isArray(w.arkiv.kommersiellHistorikk)) ? w.arkiv.kommersiellHistorikk : [];
+        const historikkHtml = historikk.length
+            ? '<section class="artwork-detail-history"><h2>' + esc(ui("kommersiell_historikk") || "Kommersiell historikk") + '</h2><ol>' +
+                historikk.slice().sort((a, b) => (a.ar || 0) - (b.ar || 0)).map((item) => {
+                    const type = item.type === "utstilling" ? (ui("historikk_utstilling") || "Utstilling") : item.type === "relatert_salg" ? (ui("historikk_relatert_salg") || "Relatert salg") : "";
+                    const sted = [item.institusjon, item.sted].filter(Boolean).join(" · ");
+                    const beskrivelse = typeof item.beskrivelse === "string" ? item.beskrivelse : item.beskrivelse && (item.beskrivelse[LANG] || item.beskrivelse.no);
+                    return '<li><p class="artwork-detail-history-meta">' + esc([type, item.ar].filter(Boolean).join(" · ")) + '</p>' +
+                        (sted ? '<p>' + esc(sted) + '</p>' : '') +
+                        (beskrivelse ? '<p>' + esc(beskrivelse) + '</p>' : '') + '</li>';
+                }).join("") + '</ol></section>'
+            : "";
         const tilbake = ui("tilbake_arkiv") || "Tilbake til arkivet";
         const tilbakeUrl = location.pathname + (LANG === "no" ? "" : "?lang=" + LANG);
 
@@ -211,6 +223,7 @@
                         (kilde || detaljer ? '<div class="artwork-detail-metadata">' + (detaljer ? "<p>" + esc(detaljer) + "</p>" : "") + kilde + "</div>" : "") +
                     "</div>" +
                 "</div>" +
+                historikkHtml +
                 '<a class="artwork-detail-back artwork-detail-back-bottom" href="' + esc(tilbakeUrl) + '">← ' + esc(tilbake) + '</a>' +
             "</article>";
         document.title = vdata.tittel + " — Ørjan F. Døsen";
