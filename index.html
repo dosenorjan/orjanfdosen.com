@@ -198,15 +198,17 @@
         const kilde = vdata.kilde ? '<p class="artwork-detail-source">' + esc(vdata.kilde) + "</p>" : "";
         const historikk = (w.arkiv && Array.isArray(w.arkiv.kommersiellHistorikk)) ? w.arkiv.kommersiellHistorikk : [];
         const historikkHtml = historikk.length
-            ? '<section class="artwork-detail-history"><h2>' + esc(ui("kommersiell_historikk") || "Kommersiell historikk") + '</h2><ol>' +
+            ? '<section class="artwork-detail-history"><h2>' + esc(ui("kommersiell_historikk") || "Historie") + '</h2><div class="artwork-detail-history-matrix">' +
                 historikk.slice().sort((a, b) => (a.ar || 0) - (b.ar || 0)).map((item) => {
-                    const type = item.type === "utstilling" ? (ui("historikk_utstilling") || "Utstilling") : item.type === "relatert_salg" ? (ui("historikk_relatert_salg") || "Relatert salg") : "";
-                    const sted = [item.institusjon, item.sted].filter(Boolean).join(" · ");
+                    const type = item.type === "utstilling" ? (ui("historikk_utstilling") || "Utstilt") : item.type === "relatert_salg" ? (ui("historikk_relatert_salg") || "Relatert salg") : "";
+                    const sted = [item.institusjon, item.sted].filter(Boolean).join(" / ");
                     const beskrivelse = typeof item.beskrivelse === "string" ? item.beskrivelse : item.beskrivelse && (item.beskrivelse[LANG] || item.beskrivelse.no);
-                    return '<li><p class="artwork-detail-history-meta">' + esc([type, item.ar].filter(Boolean).join(" · ")) + '</p>' +
-                        (sted ? '<p>' + esc(sted) + '</p>' : '') +
-                        (beskrivelse ? '<p>' + esc(beskrivelse) + '</p>' : '') + '</li>';
-                }).join("") + '</ol></section>'
+                    return '<div class="artwork-history-row">' +
+                        '<span class="artwork-history-year">' + esc(item.ar || "—") + '</span>' +
+                        '<span class="artwork-history-type">' + esc(type) + '</span>' +
+                        '<span class="artwork-history-detail">' + esc(sted || beskrivelse || "—") + (sted && beskrivelse ? '<span class="artwork-history-note">' + esc(beskrivelse) + '</span>' : '') + '</span>' +
+                        '</div>';
+                }).join("") + '</div></section>'
             : "";
         const tilbake = ui("tilbake_arkiv") || "Tilbake til arkivet";
         const tilbakeUrl = location.pathname + (LANG === "no" ? "" : "?lang=" + LANG);
