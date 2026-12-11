@@ -275,7 +275,7 @@
         archiveSearchInput.value = "";
         oppdaterArkivsok();
         const image = selected.querySelector(".artwork");
-        if (image) openLightbox(image);
+        if (image) openLightbox(image, archiveRandomButton);
         archiveSearchStatus.textContent = ({
             no: "Et tilfeldig verk er valgt.",
             en: "A random artwork has been selected.",
@@ -309,8 +309,10 @@
     const lbImg = document.getElementById("lightbox-image");
     const lbClose = document.getElementById("lightbox-close");
     let lastLightboxTrigger = null;
-    function openLightbox(a) {
+    let lightboxReturnTarget = null;
+    function openLightbox(a, returnTarget = null) {
         lastLightboxTrigger = a;
+        lightboxReturnTarget = returnTarget;
         lbImg.src = a.currentSrc || a.src; lbImg.alt = a.alt;
         lightbox.classList.add("open"); lightbox.setAttribute("aria-hidden", "false");
         document.body.classList.add("lightbox-open");
@@ -320,8 +322,12 @@
         if (!lightbox.classList.contains("open")) return;
         lightbox.classList.remove("open"); lightbox.setAttribute("aria-hidden", "true");
         lbImg.src = ""; lbImg.alt = ""; document.body.classList.remove("lightbox-open");
-        if (lastLightboxTrigger && lastLightboxTrigger.isConnected) lastLightboxTrigger.focus();
+        const returnTarget = lightboxReturnTarget && lightboxReturnTarget.isConnected
+            ? lightboxReturnTarget
+            : lastLightboxTrigger;
+        if (returnTarget && returnTarget.isConnected) returnTarget.focus({ preventScroll: true });
         lastLightboxTrigger = null;
+        lightboxReturnTarget = null;
     }
     document.getElementById("side").addEventListener("click", (e) => {
         const detailLink = e.target.closest(".artwork-detail-link");
