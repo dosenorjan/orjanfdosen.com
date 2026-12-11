@@ -95,7 +95,7 @@ const OVERSETTELSER = {
     "Hule, Terracina": { en: ["Cave, Terracina", "A cave for reflection."], de: ["Höhle, Terracina", "Eine Höhle zur Besinnung."] },
     "Schöneweide landschaft": { en: ["Schöneweide Landscape", "Painted from a bicycle on a summer’s day."], de: ["Schöneweide Landschaft", "Gemalt vom Fahrrad aus an einem Sommertag."] },
     "Død skog": { en: ["Dead Forest", "Dead trees make good firewood."], de: ["Toter Wald", "Tote Bäume geben gutes Brennholz."] },
-    "Stilleben, pretzel": { en: ["Still Life, Pretzel", "In a painter’s lean days, his character is revealed as melancholic or frivolous."], de: ["Stillleben, Brezel", "In den mageren Tagen eines Malers zeigt sich sein Charakter als schwermütig oder leichtsinnig."] },
+    "Stilleben, pretzel": { en: ["Still Life, Pretzel", "In a painter’s hard times, his true character is revealed: does he become melancholic or remain light-hearted?"], de: ["Stillleben, Brezel", "In den mageren Tagen eines Malers zeigt sich sein Charakter als schwermütig oder leichtsinnig."] },
     "Stilleben med stokk og stein": { en: ["Still Life with Stick and Stone", "A fine example of a failed still life."], de: ["Stillleben mit Stock und Stein", "Ein gutes Beispiel für ein misslungenes Stillleben."] },
     "Stilleben med tekanne": { en: ["Still Life with Teapot", "With every cup of tea, one grows more sober."], de: ["Stillleben mit Teekanne", "Mit jeder Tasse Tee wird man nüchterner."] },
     "Cowboy i lyset": { en: ["Cowboy in the Light", "Longing for eternity, because it exists."], de: ["Cowboy im Licht", "Sehnsucht nach der Ewigkeit, weil es sie gibt."] },
