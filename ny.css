@@ -358,12 +358,12 @@ body {
 .artwork-detail-history h2 {
     margin: 0 0 0.9rem;
     font-family: inherit;
-    font-size: 0.7rem;
-    font-weight: 750;
+    font-size: 0.68rem;
+    font-weight: 400;
     line-height: 1.2;
     letter-spacing: 0.015em;
     text-transform: uppercase;
-    opacity: 1;
+    opacity: 0.62;
 }
 .artwork-detail-history-matrix {
     display: flex;
@@ -378,8 +378,8 @@ body {
     padding: 0.1rem 0;
     font-family: inherit;
     font-size: 0.82rem;
-    font-weight: 550;
-    line-height: 1.45;
+    font-weight: 400;
+    line-height: 1.5;
     letter-spacing: -0.015em;
 }
 .artwork-history-row-related-sale {
@@ -391,7 +391,7 @@ body {
 .artwork-history-row-related-sale .artwork-history-detail {
     max-width: 34rem;
     font-size: 0.9rem;
-    font-weight: 450;
+    font-weight: 400;
     line-height: 1.7;
     letter-spacing: 0;
 }
@@ -403,7 +403,7 @@ body {
 }
 .artwork-history-type {
     font-size: 0.68rem;
-    font-weight: 800;
+    font-weight: 400;
     line-height: 1.2;
     letter-spacing: 0.045em;
     text-transform: uppercase;
@@ -411,11 +411,11 @@ body {
 .artwork-history-detail {
     min-width: 0;
     overflow-wrap: anywhere;
-    font-weight: 550;
+    font-weight: 400;
 }
 .artwork-history-year {
     font-size: 0.72rem;
-    font-weight: 500;
+    font-weight: 400;
     font-variant-numeric: tabular-nums;
     letter-spacing: 0;
     opacity: 0.58;
