@@ -106,34 +106,59 @@
             </figcaption></figure>`;
     }
 
+    // ID-en i Supabase er bildefilnavnet (samme verdi som w.fil).
+    // Den eksisterende kunstpresentasjonen og oversettelsene beholdes.
+    let PUBLISHED_IDS = new Set();
+    let ARCHIVE_READY = false;
+
+    const publiserte = (works) => (works || []).filter((w) => PUBLISHED_IDS.has(w.fil));
+    const gruppeHarPubliserte = (g) => {
+        if (g.type === "inngang" || g.type === "mellomrom") return publiserte(g.verk).length > 0;
+        if (g.type === "x") return publiserte(g.trio).length + publiserte(g.par).length > 0;
+        return false;
+    };
+
     function bygg() {
         let h = "";
         HOVEDLOP.forEach((g, i) => {
             if (g.type === "inngang") {
+                const works = publiserte(g.verk);
+                if (!works.length) return;
                 h += `<section class="entrance" data-bg="${g.bg}">
                     <img class="dosen-signature" src="images/dosen-signatur.png" alt="Døsen">
-                    ${g.verk.map((w) => fig(w, "entrance-work", BASE, true)).join("")}</section>`;
+                    ${works.map((w) => fig(w, "entrance-work", BASE, true)).join("")}</section>`;
             } else if (g.type === "x") {
-                const [a, b, c] = g.trio || [];
+                const trio = publiserte(g.trio);
+                const par = publiserte(g.par);
+                if (!trio.length && !par.length) return;
                 h += `<section class="x-section ${g.to ? "x-section-two" : ""}" data-bg="${g.bg}">`;
-                if (g.trio) h += `<div class="x-row">${fig(a, "x-side")}${fig(b, "x-center")}${fig(c, "x-side")}</div>`;
-                if (g.par) h += `<div class="x-row x-row-lower">${g.par.map((w) => fig(w, "x-side")).join("")}</div>`;
+                if (trio.length) {
+                    const rowClass = trio.length === 3 ? "x-row" : "x-row x-row-lower";
+                    h += `<div class="${rowClass}">${trio.map((w) => fig(w, "x-side")).join("")}</div>`;
+                }
+                if (par.length) h += `<div class="x-row x-row-lower">${par.map((w) => fig(w, "x-side")).join("")}</div>`;
                 h += `</section>`;
             } else if (g.type === "mellomrom") {
-                h += `<section class="interlude" data-bg="${g.bg}">${g.verk.map((w) => fig(w)).join("")}</section>`;
-                if (HOVEDLOP[i + 1]) h += `<div class="major-air"></div>`;
+                const works = publiserte(g.verk);
+                if (!works.length) return;
+                h += `<section class="interlude" data-bg="${g.bg}">${works.map((w) => fig(w)).join("")}</section>`;
+                if (HOVEDLOP.slice(i + 1).some(gruppeHarPubliserte)) h += `<div class="major-air"></div>`;
             }
         });
-        const seksjoner = [...SEKSJONER];
-        if (typeof TEGNINGER !== "undefined" && TEGNINGER.length) {
-            seksjoner.push({ tittel: "Tegninger", bg: LYS, verk: TEGNINGER, base: TBASE });
+        const seksjoner = SEKSJONER
+            .map((s) => Object.assign({}, s, { verk: publiserte(s.verk) }))
+            .filter((s) => s.verk.length > 0);
+        const tegninger = typeof TEGNINGER !== "undefined" ? publiserte(TEGNINGER) : [];
+        if (tegninger.length) {
+            seksjoner.push({ tittel: "Tegninger", bg: LYS, verk: tegninger, base: TBASE });
         }
         seksjoner.forEach((s) => {
             h += `<section class="grid-section" data-bg="${s.bg}">
                 <h2 class="seksjon-tittel">${esc(sekTittel(s.tittel))}</h2>
                 <div class="grid">${s.verk.map((w) => fig(w, "", s.base || BASE)).join("")}</div></section>`;
         });
-        document.getElementById("side").innerHTML = h;
+        document.getElementById("side").innerHTML = h ||
+            '<p class="archive-empty">Kunstsamlingen er under klargjøring.</p>';
     }
 
     // Faste tekster i index.html. Norsk original lagres første gang.
@@ -160,9 +185,11 @@
         LANG = b.dataset.lang;
         try { localStorage.setItem("lang", LANG); } catch (err) {}
         const y = window.scrollY;
-        oppdaterSider();
-        window.scrollTo(0, y);
-        updateBackground();
+        if (ARCHIVE_READY) {
+            oppdaterSider();
+            window.scrollTo(0, y);
+            updateBackground();
+        }
     });
 
     // ---------- lightbox og info-knapper ----------
@@ -201,6 +228,12 @@
         return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) < 100;
     }
     function updateBackground() {
+        if (!zones.length) {
+            root.style.setProperty("--bg", "#f2f2f0");
+            root.style.setProperty("--fg", "#111111");
+            ticking = false;
+            return;
+        }
         const mid = window.innerHeight / 2;
         let cur = zones[0];
         zones.forEach((z) => { if (z.getBoundingClientRect().top <= mid) cur = z; });
@@ -212,8 +245,36 @@
     window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(updateBackground); } }, { passive: true });
     window.addEventListener("resize", updateBackground);
 
-    oppdaterSider();
-    updateBackground();
+    // Offentlig nettside leser bare publiserte ID-er fra det begrensede Supabase-visningslaget.
+    // Ved API-feil feiler vi lukket: upubliserte verk vises aldri som reserve.
+    async function lastOffentligArkiv() {
+        const url = "https://ttcmewvqrvyhkuicoklp.supabase.co/rest/v1/public_artworks?select=id";
+        const key = "sb_publishable_KbkAmtEJDRCKWGLl27Heog_rgmpyWfW";
+        try {
+            const response = await fetch(url, {
+                method: "GET",
+                headers: { "apikey": key, "Accept": "application/json" },
+                cache: "no-store"
+            });
+            if (!response.ok) throw new Error("Supabase svarte med HTTP " + response.status);
+            const rows = await response.json();
+            if (!Array.isArray(rows) || rows.some((row) => !row || typeof row.id !== "string")) {
+                throw new Error("Ugyldig svar fra det offentlige arkivet.");
+            }
+            PUBLISHED_IDS = new Set(rows.map((row) => row.id));
+            ARCHIVE_READY = true;
+            oppdaterSider();
+            updateBackground();
+        } catch (error) {
+            console.error("Kunne ikke hente det offentlige kunstarkivet:", error);
+            document.getElementById("side").innerHTML =
+                '<p class="archive-error">Kunstsamlingen kunne ikke lastes akkurat nå. Prøv igjen senere.</p>';
+            zones = [];
+            updateBackground();
+        }
+    }
+
+    lastOffentligArkiv();
     </script>
 </body>
 </html>
