@@ -266,3 +266,52 @@ body {
 .lightbox[aria-hidden="true"] .lightbox-close {
     visibility: hidden;
 }
+
+/* Diskret søk i kunstarkivet */
+.archive-search {
+    width: min(32rem, calc(100% - 2rem));
+    margin: 5.5rem auto 0;
+    padding: 0 0 1.5rem;
+    color: inherit;
+}
+.archive-search[hidden],
+.artwork-card[hidden],
+.x-row[hidden],
+.entrance[hidden],
+.x-section[hidden],
+.interlude[hidden],
+.grid-section[hidden],
+.major-air[hidden] {
+    display: none !important;
+}
+.archive-search-label {
+    display: block;
+    margin: 0 0 0.45rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.62;
+}
+.archive-search input {
+    box-sizing: border-box;
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    border-radius: 0;
+    padding: 0.65rem 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.95rem;
+    outline-offset: 4px;
+}
+.archive-search input::placeholder { color: currentColor; opacity: 0.42; }
+.archive-search-status {
+    min-height: 1.2em;
+    margin: 0.5rem 0 0;
+    font-size: 0.72rem;
+    opacity: 0.62;
+}
+@media (max-width: 700px) {
+    .archive-search { margin-top: 5rem; }
+}
