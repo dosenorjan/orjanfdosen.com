@@ -99,7 +99,7 @@
         const kilde = v.kilde ? `<small>${esc(v.kilde)}</small>` : "";
         const harInfo = avsnitt || detaljer;
         return `<figure class="artwork-card ${cls}">
-            <img class="artwork" src="${base}${encodeURI(w.fil)}" alt="${esc(v.tittel)}" ${eager ? "" : 'loading="lazy"'} decoding="async">
+            <img class="artwork" role="button" tabindex="0" src="${base}${encodeURI(w.fil)}" alt="${esc(v.tittel)}" ${eager ? "" : 'loading="lazy"'} decoding="async">
             <figcaption>
                 <div class="artwork-meta"><h2>${esc(v.tittel)}</h2>${harInfo ? `<button class="info-toggle" type="button" aria-expanded="false">${esc(infoTekst())}</button>` : ""}</div>
                 <a class="artwork-detail-link" href="?verk=${encodeURIComponent(w.fil)}${LANG !== "no" ? "&lang=" + LANG : ""}">${esc(ui("se_verk") || "Se verket")} ↗</a>
@@ -193,7 +193,7 @@
             '<article class="artwork-detail" data-bg="#f2f2f0">' +
                 '<a class="artwork-detail-back" href="' + esc(tilbakeUrl) + '">← ' + esc(tilbake) + "</a>" +
                 '<div class="artwork-detail-layout">' +
-                    '<div class="artwork-detail-visual"><img class="artwork artwork-detail-image" src="' + base + encodeURI(w.fil) + '" alt="' + esc(vdata.tittel) + '" decoding="async"></div>' +
+                    '<div class="artwork-detail-visual"><img class="artwork artwork-detail-image" role="button" tabindex="0" src="' + base + encodeURI(w.fil) + '" alt="' + esc(vdata.tittel) + '" decoding="async"></div>' +
                     '<div class="artwork-detail-copy">' +
                         '<p class="artwork-detail-kicker">Ørjan F. Døsen</p>' +
                         '<h1>' + esc(vdata.tittel) + "</h1>" +
@@ -274,6 +274,12 @@
             info.classList.toggle("is-open", !open);
             btn.textContent = open ? infoTekst() : infoTekst() + " −";
         }
+    });
+    document.getElementById("side").addEventListener("keydown", (e) => {
+        const img = e.target.closest(".artwork");
+        if (!img || (e.key !== "Enter" && e.key !== " ")) return;
+        e.preventDefault();
+        openLightbox(img);
     });
     lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
     lbClose.addEventListener("click", closeLightbox);
