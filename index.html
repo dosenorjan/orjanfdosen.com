@@ -232,7 +232,7 @@
 
     function oppdaterArkivsok() {
         const q = archiveSearchInput.value.trim().toLocaleLowerCase(LANG);
-        const norm = (value) => String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLocaleLowerCase(LANG);
+        const norm = (value) => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase(LANG);
         const cards = [...document.querySelectorAll("#side .artwork-card")];
         let count = 0;
         cards.forEach((card) => {
