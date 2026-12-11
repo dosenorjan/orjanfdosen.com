@@ -25,6 +25,12 @@
         <button type="button" data-lang="de">DE</button>
     </nav>
 
+    <div class="archive-search" id="archive-search" hidden>
+        <label class="archive-search-label" for="archive-search-input" id="archive-search-label">Søk i kunstarkivet</label>
+        <input id="archive-search-input" type="search" autocomplete="off" placeholder="Søk etter kategori, motiv, tittel, år eller teknikk">
+        <p class="archive-search-status" id="archive-search-status" aria-live="polite"></p>
+    </div>
+
     <main class="artist-page" id="side"></main>
 
     <section class="page-notes" id="sideinfo" aria-label="Om, Døsen Forlag, offentliggjøringer og donasjoner">
@@ -98,7 +104,7 @@
         const avsnitt = v.info.split("\n").filter(Boolean).map((t) => `<p>${esc(t)}</p>`).join("");
         const kilde = v.kilde ? `<small>${esc(v.kilde)}</small>` : "";
         const harInfo = avsnitt || detaljer;
-        return `<figure class="artwork-card ${cls}">
+        return `<figure class="artwork-card ${cls}" data-search-categories="${esc((KATEGORIER[w.fil] || []).join(" "))}">
             <img class="artwork" role="button" tabindex="0" src="${base}${encodeURI(w.fil)}" alt="${esc(v.tittel)}" ${eager ? "" : 'loading="lazy"'} decoding="async">
             <figcaption>
                 <div class="artwork-meta"><h2>${esc(v.tittel)}</h2>${harInfo ? `<button class="info-toggle" type="button" aria-expanded="false">${esc(infoTekst())}</button>` : ""}</div>
@@ -163,6 +169,8 @@
         });
         document.getElementById("side").innerHTML = h ||
             '<p class="archive-empty">Kunstsamlingen er under klargjøring.</p>';
+        document.getElementById("archive-search").hidden = false;
+        oppdaterArkivsok();
     }
 
     // Samler alle verk fra den eksisterende katalogen. Detaljsider bruker samme publiseringsfilter som galleriet.
@@ -173,6 +181,7 @@
     }
 
     function byggDetaljside() {
+        document.getElementById("archive-search").hidden = true;
         const fil = new URLSearchParams(location.search).get("verk");
         const w = alleVerk().find((item) => item.fil === fil);
         if (!w || !PUBLISHED_IDS.has(fil)) {
@@ -216,6 +225,45 @@
         document.documentElement.lang = LANG;
         document.querySelectorAll(".sprak button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === LANG)));
     }
+
+    const archiveSearchInput = document.getElementById("archive-search-input");
+    const archiveSearchLabel = document.getElementById("archive-search-label");
+    const archiveSearchStatus = document.getElementById("archive-search-status");
+
+    function oppdaterArkivsok() {
+        const q = archiveSearchInput.value.trim().toLocaleLowerCase(LANG);
+        const norm = (value) => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase(LANG);
+        const cards = [...document.querySelectorAll("#side .artwork-card")];
+        let count = 0;
+        cards.forEach((card) => {
+            const img = card.querySelector(".artwork");
+            const categoryTerms = norm(card.dataset.searchCategories || "");
+            const haystack = norm((img ? img.alt : "") + " " + card.textContent);
+            const match = !q || categoryTerms.includes(norm(q)) || haystack.includes(norm(q));
+            card.hidden = !match;
+            if (match) count++;
+        });
+        document.querySelectorAll("#side .x-row").forEach((row) => {
+            row.hidden = !row.querySelector(".artwork-card:not([hidden])");
+        });
+        document.querySelectorAll("#side .entrance, #side .x-section, #side .interlude, #side .grid-section").forEach((section) => {
+            section.hidden = !section.querySelector(".artwork-card:not([hidden])");
+        });
+        document.querySelectorAll("#side .major-air").forEach((gap) => {
+            gap.hidden = !gap.previousElementSibling || gap.previousElementSibling.hidden;
+        });
+        const labels = {
+            no: ["Søk i kunstarkivet", "Søk etter tittel, år, teknikk eller motiv", "verk funnet", "Ingen verk samsvarer med søket."],
+            en: ["Search the art archive", "Search by category, subject, title, year or medium", "works found", "No artworks match your search."],
+            de: ["Im Kunstarchiv suchen", "Nach Kategorie, Motiv, Titel, Jahr oder Technik suchen", "Werke gefunden", "Keine Werke entsprechen der Suche."]
+        }[LANG];
+        archiveSearchLabel.textContent = labels[0];
+        archiveSearchInput.placeholder = labels[1];
+        archiveSearchStatus.textContent = q
+            ? (count ? count + " " + labels[2] : labels[3])
+            : "";
+    }
+    archiveSearchInput.addEventListener("input", oppdaterArkivsok);
 
     let zones = [];
     function oppdaterSider() {
