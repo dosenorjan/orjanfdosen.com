@@ -203,7 +203,7 @@
                     const type = item.type === "utstilling" ? (ui("historikk_utstilling") || "Utstilt") : item.type === "relatert_salg" ? (ui("historikk_relatert_salg") || "Relatert salg") : "";
                     const sted = [item.institusjon, item.sted].filter(Boolean).join(" / ");
                     const beskrivelse = typeof item.beskrivelse === "string" ? item.beskrivelse : item.beskrivelse && (item.beskrivelse[LANG] || item.beskrivelse.no);
-                    return '<div class="artwork-history-row">' +
+                    return '<div class="artwork-history-row' + (item.type === "relatert_salg" ? ' artwork-history-row-related-sale' : '') + '">' +
                         '<span class="artwork-history-type">' + esc(type) + '</span>' +
                         '<span class="artwork-history-detail">' + esc(sted || beskrivelse || "—") + (sted && beskrivelse ? '<span class="artwork-history-note">' + esc(beskrivelse) + '</span>' : '') + ' <span class="artwork-history-year">(' + esc(item.ar || "—") + ')</span></span>' +
                         '</div>';
