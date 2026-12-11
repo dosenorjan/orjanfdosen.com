@@ -196,6 +196,19 @@
         const detaljer = [vdata.mal ? vdata.mal + " cm" : "", vdata.teknikk || "", w.ar ? String(w.ar) : ""].filter(Boolean).join(" · ");
         const avsnitt = (vdata.info || "").split("\n").filter(Boolean).map((t) => "<p>" + esc(t) + "</p>").join("");
         const kilde = vdata.kilde ? '<p class="artwork-detail-source">' + esc(vdata.kilde) + "</p>" : "";
+        const historikk = (w.arkiv && Array.isArray(w.arkiv.kommersiellHistorikk)) ? w.arkiv.kommersiellHistorikk : [];
+        const historikkHtml = historikk.length
+            ? '<section class="artwork-detail-history"><h2>' + esc(ui("kommersiell_historikk") || "Historie") + '</h2><div class="artwork-detail-history-matrix">' +
+                historikk.slice().sort((a, b) => (a.ar || 0) - (b.ar || 0)).map((item) => {
+                    const type = item.type === "utstilling" ? (ui("historikk_utstilling") || "Utstilt") : item.type === "relatert_salg" ? (ui("historikk_relatert_salg") || "Relatert salg") : "";
+                    const sted = [item.institusjon, item.sted].filter(Boolean).join(" / ");
+                    const beskrivelse = typeof item.beskrivelse === "string" ? item.beskrivelse : item.beskrivelse && (item.beskrivelse[LANG] || item.beskrivelse.no);
+                    return '<div class="artwork-history-row' + (item.type === "relatert_salg" ? ' artwork-history-row-related-sale' : '') + '">' +
+                        '<span class="artwork-history-type">' + esc(type) + '</span>' +
+                        '<span class="artwork-history-detail">' + esc(sted || beskrivelse || "—") + (sted && beskrivelse ? '<span class="artwork-history-note">' + esc(beskrivelse) + '</span>' : '') + ' <span class="artwork-history-year">(' + esc(item.ar || "—") + ')</span></span>' +
+                        '</div>';
+                }).join("") + '</div></section>'
+            : "";
         const tilbake = ui("tilbake_arkiv") || "Tilbake til arkivet";
         const tilbakeUrl = location.pathname + (LANG === "no" ? "" : "?lang=" + LANG);
 
@@ -209,6 +222,7 @@
                         '<h1>' + esc(vdata.tittel) + "</h1>" +
                         (avsnitt ? '<div class="artwork-detail-description">' + avsnitt + "</div>" : "") +
                         (kilde || detaljer ? '<div class="artwork-detail-metadata">' + (detaljer ? "<p>" + esc(detaljer) + "</p>" : "") + kilde + "</div>" : "") +
+                        historikkHtml +
                     "</div>" +
                 "</div>" +
                 '<a class="artwork-detail-back artwork-detail-back-bottom" href="' + esc(tilbakeUrl) + '">← ' + esc(tilbake) + '</a>' +

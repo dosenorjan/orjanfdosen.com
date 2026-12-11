@@ -4,7 +4,7 @@ const TEGNINGER = [
   v("arkengel-michael-framed-gallery-alabaster-linen.jpg", "Erkeengel Michael", "", "", "", 0, "", UTGAVE_ORIGINAL_1_1),
   v("berliner-dom-2-31x21-5cm-framed-ebonized-ash-floater.jpg", "Berliner Dom 2", "31 × 21,5", "", "", 0, "", UTGAVE_ORIGINAL_1_1),
   v("dame-ink-16-8x23cm-framed-smoked-walnut-ivory-mat.jpg", "Dame", "16,8 × 23", "blekk", "", 0, "", UTGAVE_ORIGINAL_1_1),
-  v("den-som-kaster-f-rste-stein-32-5x24cm-framed-smoked-walnut-ivory-mat.jpg", "Den som kaster første stein", "32,5 × 24", "", "Endelig tegning til et maleri solgt til en privat samler i 2024.", 0, "", UTGAVE_ORIGINAL_1_1),
+  v("den-som-kaster-f-rste-stein-32-5x24cm-framed-smoked-walnut-ivory-mat.jpg", "Den som kaster første stein", "32,5 × 24", "", "", 0, "", UTGAVE_ORIGINAL_1_1, { kommersiellHistorikk: [{ type: "relatert_salg", ar: 2024, beskrivelse: { no: "Tegningen er den endelige studien til et maleri. Maleriet ble solgt til en privat samler.", en: "This drawing is the final study for a painting. The painting was sold to a private collector.", de: "Diese Zeichnung ist die abschließende Studie für ein Gemälde. Das Gemälde wurde an einen privaten Sammler verkauft." } }] }),
   v("eld-sen-etter-raphael-21x31cm-framed-matte-ebony-parchment-mat.jpg", "Etter Raphael", "21 × 31", "", "", 0, "", UTGAVE_ORIGINAL_1_1),
   v("engel-inkwash-18x23-3cm-framed-ebonized-ash-floater.jpg", "Engel", "18 × 23,3", "blekk og lavering", "", 0, "", UTGAVE_ORIGINAL_1_1),
   v("engel_ipad.jpg", "Engel", "", "digital (iPad)", "", 0, "", UTGAVE_ORIGINAL_1_1),
