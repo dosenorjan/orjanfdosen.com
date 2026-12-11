@@ -274,9 +274,8 @@
         const selected = cards[Math.floor(Math.random() * cards.length)];
         archiveSearchInput.value = "";
         oppdaterArkivsok();
-        selected.scrollIntoView({ behavior: "smooth", block: "center" });
         const image = selected.querySelector(".artwork");
-        if (image) image.focus({ preventScroll: true });
+        if (image) openLightbox(image);
         archiveSearchStatus.textContent = ({
             no: "Et tilfeldig verk er valgt.",
             en: "A random artwork has been selected.",
