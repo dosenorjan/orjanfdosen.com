@@ -12,8 +12,14 @@ const OVERSETTELSER = {
 
   // ---------- Faste tekster ----------
   ui: {
+    no: {
+      se_verk: "Se verket",
+      tilbake_arkiv: "Tilbake til arkivet"
+    },
     en: {
       info: "info",
+      se_verk: "View artwork",
+      tilbake_arkiv: "Back to the archive",
       om_h: "About Ørjan F. Døsen",
       om_p: "The north Norwegian painter Ørjan F. Døsen (b. 1986) holds a master’s degree from Kunstakademie Düsseldorf and works within the European art tradition, with an eclectic expression of his own. He exhibited throughout Germany before making his Norwegian debut as the main exhibitor at Festspillene Helgeland.",
       forlag_h: "Døsen Forlag",
@@ -27,6 +33,8 @@ const OVERSETTELSER = {
     },
     de: {
       info: "Info",
+      se_verk: "Werk ansehen",
+      tilbake_arkiv: "Zurück zum Archiv",
       om_h: "Über Ørjan F. Døsen",
       om_p: "Der nordnorwegische Maler Ørjan F. Døsen (geb. 1986) hat einen Masterabschluss der Kunstakademie Düsseldorf und arbeitet innerhalb der europäischen Kunsttradition, mit einem eklektischen Ausdruck, der sein eigener ist. Er stellte in ganz Deutschland aus, bevor er in Norwegen als Hauptaussteller bei den Festspillene Helgeland debütierte.",
       forlag_h: "Døsen Forlag",
