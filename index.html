@@ -27,7 +27,7 @@
 
     <div class="archive-search" id="archive-search" hidden>
         <label class="archive-search-label" for="archive-search-input" id="archive-search-label">Søk i kunstarkivet</label>
-        <input id="archive-search-input" type="search" autocomplete="off" placeholder="Søk etter tittel, år, teknikk eller motiv">
+        <input id="archive-search-input" type="search" autocomplete="off" placeholder="Søk etter kategori, motiv, tittel, år eller teknikk">
         <p class="archive-search-status" id="archive-search-status" aria-live="polite"></p>
     </div>
 
@@ -254,8 +254,8 @@
         });
         const labels = {
             no: ["Søk i kunstarkivet", "Søk etter tittel, år, teknikk eller motiv", "verk funnet", "Ingen verk samsvarer med søket."],
-            en: ["Search the art archive", "Search by title, year, medium or subject", "works found", "No artworks match your search."],
-            de: ["Im Kunstarchiv suchen", "Nach Titel, Jahr, Technik oder Motiv suchen", "Werke gefunden", "Keine Werke entsprechen der Suche."]
+            en: ["Search the art archive", "Search by category, subject, title, year or medium", "works found", "No artworks match your search."],
+            de: ["Im Kunstarchiv suchen", "Nach Kategorie, Motiv, Titel, Jahr oder Technik suchen", "Werke gefunden", "Keine Werke entsprechen der Suche."]
         }[LANG];
         archiveSearchLabel.textContent = labels[0];
         archiveSearchInput.placeholder = labels[1];
