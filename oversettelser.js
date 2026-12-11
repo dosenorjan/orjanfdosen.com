@@ -15,7 +15,7 @@ const OVERSETTELSER = {
     no: {
       se_verk: "Se verket",
       tilbake_arkiv: "Tilbake til arkivet",
-      kommersiell_historikk: "Kommersiell historikk",
+      kommersiell_historikk: "Historie",
       historikk_utstilling: "Utstilling",
       historikk_relatert_salg: "Relatert salg"
     },
@@ -23,7 +23,7 @@ const OVERSETTELSER = {
       info: "info",
       se_verk: "View artwork",
       tilbake_arkiv: "Back to the archive",
-      kommersiell_historikk: "Exhibition and commercial history",
+      kommersiell_historikk: "History",
       historikk_utstilling: "Exhibition",
       historikk_relatert_salg: "Related sale",
       om_h: "About Ørjan F. Døsen",
@@ -41,7 +41,7 @@ const OVERSETTELSER = {
       info: "Info",
       se_verk: "Werk ansehen",
       tilbake_arkiv: "Zurück zum Archiv",
-      kommersiell_historikk: "Ausstellungs- und Verkaufshistorie",
+      kommersiell_historikk: "Geschichte",
       historikk_utstilling: "Ausstellung",
       historikk_relatert_salg: "Verwandter Verkauf",
       om_h: "Über Ørjan F. Døsen",
