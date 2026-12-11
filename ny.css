@@ -151,3 +151,31 @@ body {
     text-decoration: underline;
     text-underline-offset: 0.3em;
 }
+
+/* Offentlig arkivvisning: enkeltverk i mellomrommet og rolige statusmeldinger */
+.interlude:has(> :only-child) {
+    grid-template-columns: 1fr;
+    width: min(34vw, 490px);
+}
+
+.archive-empty,
+.archive-error {
+    width: min(80vw, 700px);
+    margin: 18vh auto;
+    text-align: center;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    opacity: 0.72;
+}
+
+@media (max-width: 700px) {
+    .interlude:has(> :only-child) {
+        width: 52%;
+    }
+
+    .archive-empty,
+    .archive-error {
+        width: 86%;
+        margin: 14vh auto;
+    }
+}
