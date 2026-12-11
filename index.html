@@ -104,7 +104,7 @@
         const avsnitt = v.info.split("\n").filter(Boolean).map((t) => `<p>${esc(t)}</p>`).join("");
         const kilde = v.kilde ? `<small>${esc(v.kilde)}</small>` : "";
         const harInfo = avsnitt || detaljer;
-        return `<figure class="artwork-card ${cls}">
+        return `<figure class="artwork-card ${cls}" data-search-categories="${esc((KATEGORIER[w.fil] || []).join(" "))}">
             <img class="artwork" role="button" tabindex="0" src="${base}${encodeURI(w.fil)}" alt="${esc(v.tittel)}" ${eager ? "" : 'loading="lazy"'} decoding="async">
             <figcaption>
                 <div class="artwork-meta"><h2>${esc(v.tittel)}</h2>${harInfo ? `<button class="info-toggle" type="button" aria-expanded="false">${esc(infoTekst())}</button>` : ""}</div>
@@ -237,8 +237,9 @@
         let count = 0;
         cards.forEach((card) => {
             const img = card.querySelector(".artwork");
+            const categoryTerms = norm(card.dataset.searchCategories || "");
             const haystack = norm((img ? img.alt : "") + " " + card.textContent);
-            const match = !q || haystack.includes(norm(q));
+            const match = !q || categoryTerms.includes(norm(q)) || haystack.includes(norm(q));
             card.hidden = !match;
             if (match) count++;
         });
