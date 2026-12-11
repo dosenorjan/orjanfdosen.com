@@ -99,6 +99,7 @@
             <img class="artwork" src="${base}${encodeURI(w.fil)}" alt="${esc(v.tittel)}" ${eager ? "" : 'loading="lazy"'} decoding="async">
             <figcaption>
                 <div class="artwork-meta"><h2>${esc(v.tittel)}</h2>${harInfo ? `<button class="info-toggle" type="button" aria-expanded="false">${esc(infoTekst())}</button>` : ""}</div>
+                <a class="artwork-detail-link" href="?verk=${encodeURIComponent(w.fil)}${LANG !== "no" ? "&lang=" + LANG : ""}">${esc(ui("se_verk") || "Se verket")} ↗</a>
                 ${harInfo ? `<div class="artwork-info" aria-hidden="true">
                     ${avsnitt || kilde ? `<div class="info-sentence${v.kilde ? " sitat" : ""}">${avsnitt}${kilde}</div>` : ""}
                     ${detaljer ? `<div class="artwork-details">${esc(detaljer)}</div>` : ""}
@@ -161,6 +162,46 @@
             '<p class="archive-empty">Kunstsamlingen er under klargjøring.</p>';
     }
 
+    // Samler alle verk fra den eksisterende katalogen. Detaljsider bruker samme publiseringsfilter som galleriet.
+    function alleVerk() {
+        const hoved = HOVEDLOP.flatMap((g) => [...(g.verk || []), ...(g.trio || []), ...(g.par || [])]);
+        const tegninger = typeof TEGNINGER !== "undefined" ? TEGNINGER : [];
+        return [...hoved, ...SEKSJONER.flatMap((s) => s.verk || []), ...tegninger];
+    }
+
+    function byggDetaljside() {
+        const fil = new URLSearchParams(location.search).get("verk");
+        const w = alleVerk().find((item) => item.fil === fil);
+        if (!w || !PUBLISHED_IDS.has(fil)) {
+            document.getElementById("side").innerHTML = '<p class="archive-error">Dette verket finnes ikke i det offentlige arkivet.</p>';
+            document.title = "Kunstverket finnes ikke — Ørjan F. Døsen";
+            return;
+        }
+
+        const vdata = visning(w);
+        const base = (typeof TEGNINGER !== "undefined" && TEGNINGER.some((item) => item.fil === w.fil)) ? TBASE : BASE;
+        const detaljer = [vdata.mal ? vdata.mal + " cm" : "", vdata.teknikk || "", w.ar ? String(w.ar) : ""].filter(Boolean).join(" · ");
+        const avsnitt = (vdata.info || "").split("\\n").filter(Boolean).map((t) => "<p>" + esc(t) + "</p>").join("");
+        const kilde = vdata.kilde ? '<p class="artwork-detail-source">' + esc(vdata.kilde) + "</p>" : "";
+        const tilbake = ui("tilbake_arkiv") || "Tilbake til arkivet";
+        const tilbakeUrl = location.pathname + (LANG === "no" ? "" : "?lang=" + LANG);
+
+        document.getElementById("side").innerHTML =
+            '<article class="artwork-detail" data-bg="#f2f2f0">' +
+                '<a class="artwork-detail-back" href="' + esc(tilbakeUrl) + '">← ' + esc(tilbake) + "</a>" +
+                '<div class="artwork-detail-layout">' +
+                    '<div class="artwork-detail-visual"><img class="artwork artwork-detail-image" src="' + base + encodeURI(w.fil) + '" alt="' + esc(vdata.tittel) + '" decoding="async"></div>' +
+                    '<div class="artwork-detail-copy">' +
+                        '<p class="artwork-detail-kicker">Ørjan F. Døsen</p>' +
+                        '<h1>' + esc(vdata.tittel) + "</h1>" +
+                        (avsnitt ? '<div class="artwork-detail-description">' + avsnitt + "</div>" : "") +
+                        (kilde || detaljer ? '<div class="artwork-detail-metadata">' + (detaljer ? "<p>" + esc(detaljer) + "</p>" : "") + kilde + "</div>" : "") +
+                    "</div>" +
+                "</div>" +
+            "</article>";
+        document.title = vdata.tittel + " — Ørjan F. Døsen";
+    }
+
     // Faste tekster i index.html. Norsk original lagres første gang.
     function oversettStatisk() {
         document.querySelectorAll("[data-t]").forEach((el) => {
@@ -174,7 +215,8 @@
 
     let zones = [];
     function oppdaterSider() {
-        bygg();
+        if (new URLSearchParams(location.search).has("verk")) byggDetaljside();
+        else { bygg(); document.title = "Ørjan F. Døsen"; }
         oversettStatisk();
         zones = document.querySelectorAll("[data-bg]");
     }
