@@ -121,7 +121,7 @@ const OVERSETTELSER = {
     // ---------- Tegninger ----------
     "Erkeengel Michael": { en: ["Archangel Michael"], de: ["Erzengel Michael"] },
     "Dame": { en: ["Lady"], de: ["Dame"] },
-    "Den som kaster første stein": { en: ["The One Who Casts the First Stone"], de: ["Wer den ersten Stein wirft"] },
+    "Den som kaster første stein": { en: ["The One Who Casts the First Stone", "Final drawing for a painting sold to a private collector in 2024."], de: ["Wer den ersten Stein wirft"] },
     "Etter Raphael": { en: ["After Raphael"], de: ["Nach Raphael"] },
     "Etter Raphael, siste måltid": { en: ["After Raphael, Last Supper"], de: ["Nach Raphael, Letztes Abendmahl"] },
     "Engel": { en: ["Angel"], de: ["Engel"] },
