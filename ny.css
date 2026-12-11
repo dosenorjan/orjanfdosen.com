@@ -234,3 +234,35 @@ body {
 @media (prefers-reduced-motion: reduce) {
     .info-nav { transition: none; }
 }
+
+ 
+/* Tydelig, tilgjengelig lukkeknapp i bildevisningen */
+.lightbox-close {
+    position: absolute;
+    top: max(1rem, env(safe-area-inset-top, 0px));
+    right: max(1rem, env(safe-area-inset-right, 0px));
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    color: var(--fg);
+    font: inherit;
+    font-size: 1.65rem;
+    line-height: 1;
+    cursor: pointer;
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+.lightbox-close:hover,
+.lightbox-close:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+.lightbox[aria-hidden="true"] .lightbox-close {
+    visibility: hidden;
+}
