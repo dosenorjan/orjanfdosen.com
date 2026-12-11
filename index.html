@@ -28,6 +28,7 @@
     <div class="archive-search" id="archive-search" hidden>
         <label class="archive-search-label" for="archive-search-input" id="archive-search-label">Søk i kunstarkivet</label>
         <input id="archive-search-input" type="search" autocomplete="off" placeholder="Søk etter kategori, motiv, tittel, år eller teknikk">
+        <div class="archive-search-actions"><button type="button" class="archive-random-button" id="archive-random-button">Tilfeldig</button></div>
         <p class="archive-search-status" id="archive-search-status" aria-live="polite"></p>
     </div>
 
@@ -229,6 +230,7 @@
     const archiveSearchInput = document.getElementById("archive-search-input");
     const archiveSearchLabel = document.getElementById("archive-search-label");
     const archiveSearchStatus = document.getElementById("archive-search-status");
+    const archiveRandomButton = document.getElementById("archive-random-button");
 
     function oppdaterArkivsok() {
         const q = archiveSearchInput.value.trim().toLocaleLowerCase(LANG);
@@ -259,11 +261,28 @@
         }[LANG];
         archiveSearchLabel.textContent = labels[0];
         archiveSearchInput.placeholder = labels[1];
+        archiveRandomButton.textContent = ({ no: "Tilfeldig", en: "Random", de: "Zufällig" })[LANG];
         archiveSearchStatus.textContent = q
             ? (count ? count + " " + labels[2] : labels[3])
             : "";
     }
     archiveSearchInput.addEventListener("input", oppdaterArkivsok);
+
+    archiveRandomButton.addEventListener("click", () => {
+        const cards = [...document.querySelectorAll("#side .artwork-card")];
+        if (!cards.length) return;
+        const selected = cards[Math.floor(Math.random() * cards.length)];
+        archiveSearchInput.value = "";
+        oppdaterArkivsok();
+        selected.scrollIntoView({ behavior: "smooth", block: "center" });
+        const image = selected.querySelector(".artwork");
+        if (image) image.focus({ preventScroll: true });
+        archiveSearchStatus.textContent = ({
+            no: "Et tilfeldig verk er valgt.",
+            en: "A random artwork has been selected.",
+            de: "Ein zufälliges Kunstwerk wurde ausgewählt."
+        })[LANG];
+    });
 
     let zones = [];
     function oppdaterSider() {
