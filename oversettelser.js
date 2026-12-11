@@ -14,12 +14,18 @@ const OVERSETTELSER = {
   ui: {
     no: {
       se_verk: "Se verket",
-      tilbake_arkiv: "Tilbake til arkivet"
+      tilbake_arkiv: "Tilbake til arkivet",
+      kommersiell_historikk: "Kommersiell historikk",
+      historikk_utstilling: "Utstilling",
+      historikk_relatert_salg: "Relatert salg"
     },
     en: {
       info: "info",
       se_verk: "View artwork",
       tilbake_arkiv: "Back to the archive",
+      kommersiell_historikk: "Exhibition and commercial history",
+      historikk_utstilling: "Exhibition",
+      historikk_relatert_salg: "Related sale",
       om_h: "About Ørjan F. Døsen",
       om_p: "The north Norwegian painter Ørjan F. Døsen (b. 1986) holds a master’s degree from Kunstakademie Düsseldorf and works within the European art tradition, with an eclectic expression of his own. He exhibited throughout Germany before making his Norwegian debut as the main exhibitor at Festspillene Helgeland.",
       forlag_h: "Døsen Forlag",
@@ -35,6 +41,9 @@ const OVERSETTELSER = {
       info: "Info",
       se_verk: "Werk ansehen",
       tilbake_arkiv: "Zurück zum Archiv",
+      kommersiell_historikk: "Ausstellungs- und Verkaufshistorie",
+      historikk_utstilling: "Ausstellung",
+      historikk_relatert_salg: "Verwandter Verkauf",
       om_h: "Über Ørjan F. Døsen",
       om_p: "Der nordnorwegische Maler Ørjan F. Døsen (geb. 1986) hat einen Masterabschluss der Kunstakademie Düsseldorf und arbeitet innerhalb der europäischen Kunsttradition, mit einem eklektischen Ausdruck, der sein eigener ist. Er stellte in ganz Deutschland aus, bevor er in Norwegen als Hauptaussteller bei den Festspillene Helgeland debütierte.",
       forlag_h: "Døsen Forlag",
@@ -121,7 +130,7 @@ const OVERSETTELSER = {
     // ---------- Tegninger ----------
     "Erkeengel Michael": { en: ["Archangel Michael"], de: ["Erzengel Michael"] },
     "Dame": { en: ["Lady"], de: ["Dame"] },
-    "Den som kaster første stein": { en: ["The One Who Casts the First Stone", "Final drawing for a painting sold to a private collector in 2024."], de: ["Wer den ersten Stein wirft"] },
+    "Den som kaster første stein": { en: ["The One Who Casts the First Stone"], de: ["Wer den ersten Stein wirft"] },
     "Etter Raphael": { en: ["After Raphael"], de: ["Nach Raphael"] },
     "Etter Raphael, siste måltid": { en: ["After Raphael, Last Supper"], de: ["Nach Raphael, Letztes Abendmahl"] },
     "Engel": { en: ["Angel"], de: ["Engel"] },
