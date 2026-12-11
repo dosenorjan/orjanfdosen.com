@@ -146,7 +146,7 @@ const KATEGORIER = {
   "selvportrett-23-framed-obsidian-steel-brass-lip.jpg": ["portrett", "portrait", "porträt", "selvportrett", "self-portrait", "selbstporträt"],
   "selvportrett-23-26-staende-100x60-olje-pa-lin.jpg": ["portrett", "portrait", "porträt", "selvportrett", "self-portrait", "selbstporträt"],
   "ridder-framed-venetian-mecca-silver.jpg": ["figur", "figure", "dyr", "animal", "symbolsk", "symbolic"],
-  "king-of-the-jews-framed-dutch-baroque-ebony.jpg": ["religiøst motiv", "religious art", "christliche kunst", "kristendom", "christianity", "figur", "figure"],
+  "king-of-the-jews-framed-dutch-baroque-ebony.jpg": ["jesus", "kristus", "christ", "messias", "messiah", "bibelsk", "biblical", "religiøst motiv", "religious art", "christliche kunst", "kristendom", "christianity", "figur", "figure"],
   "kristus-rex-framed-matte-slate-charcoal-mat.jpg": ["religiøst motiv", "religious art", "christliche kunst", "portrett", "portrait"],
   "da-pen-framed-florentine-23k-gold-leaf.jpg": ["religiøst motiv", "religious art", "christliche kunst", "kristendom", "christianity"],
   "livets-sirkel-framed-verdigris-oxidized-bronze.jpg": ["natur", "nature", "symbolsk", "symbolic"],
