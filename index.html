@@ -181,7 +181,7 @@
         const vdata = visning(w);
         const base = (typeof TEGNINGER !== "undefined" && TEGNINGER.some((item) => item.fil === w.fil)) ? TBASE : BASE;
         const detaljer = [vdata.mal ? vdata.mal + " cm" : "", vdata.teknikk || "", w.ar ? String(w.ar) : ""].filter(Boolean).join(" · ");
-        const avsnitt = (vdata.info || "").split("\\n").filter(Boolean).map((t) => "<p>" + esc(t) + "</p>").join("");
+        const avsnitt = (vdata.info || "").split("\n").filter(Boolean).map((t) => "<p>" + esc(t) + "</p>").join("");
         const kilde = vdata.kilde ? '<p class="artwork-detail-source">' + esc(vdata.kilde) + "</p>" : "";
         const tilbake = ui("tilbake_arkiv") || "Tilbake til arkivet";
         const tilbakeUrl = location.pathname + (LANG === "no" ? "" : "?lang=" + LANG);
