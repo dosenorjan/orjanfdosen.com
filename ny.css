@@ -315,3 +315,33 @@ body {
 @media (max-width: 700px) {
     .archive-search { margin-top: 5rem; }
 }
+
+
+/* Diskré tilfeldig verk-knapp ved arkivsøk */
+.archive-search-actions {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 0.55rem;
+}
+.archive-random-button {
+    appearance: none;
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+    padding: 0.25rem 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 0.72rem;
+    cursor: pointer;
+    opacity: 0.68;
+    transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+.archive-random-button:hover,
+.archive-random-button:focus-visible {
+    opacity: 1;
+    border-color: currentColor;
+    outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+    .archive-random-button { transition: none; }
+}
