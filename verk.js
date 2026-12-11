@@ -58,12 +58,12 @@ const LYS = "#f2f2f0", MIDDELS = "#d9d9d6", MORK = "#8f8f8c";
 // mellomrom: to verk side om side
 const HOVEDLOP = [
   { type: "inngang", bg: LYS, verk: [
-    v("selvportrett-23-framed-obsidian-steel-brass-lip.jpg", "Selvportrett 23", "30 × 40", "olje", "Kunstneren, 37 år inn i livet.", 0, "", null, { kommersiellHistorikk: [{ type: "utstilling", ar: 2024, institusjon: "Mosjøen Kunstforening", sted: "Mosjøen" }] })
+    v("selvportrett-23-framed-obsidian-steel-brass-lip.jpg", "Selvportrett 23", "30 × 40", "olje", "Kunstneren, 37 år inn i livet.", 0, "", null, { kommersiellHistorikk: [{ type: "utstilling", ar: 2024, institusjon: "Mosjøen Kunstforening", sted: "Nordland" }] })
   ]},
 
   { type: "x", bg: LYS,
     trio: [
-      v("ridder-framed-venetian-mecca-silver.jpg", "Temmer av beist", "48 × 61", "olje", "Mann fikk herredømme over alle skapningene.", 0, "", null, { kommersiellHistorikk: [{ type: "utstilling", ar: 2024, institusjon: "Mosjøen Kunstforening", sted: "Mosjøen" }] }),
+      v("ridder-framed-venetian-mecca-silver.jpg", "Temmer av beist", "48 × 61", "olje", "Mann fikk herredømme over alle skapningene.", 0, "", null, { kommersiellHistorikk: [{ type: "utstilling", ar: 2024, institusjon: "Mosjøen Kunstforening", sted: "Nordland" }] }),
       v("king-of-the-jews-framed-dutch-baroque-ebony.jpg", "King of the Jews", "100 × 120", "olje", "«King of the Jews» var ment som hån. Men ordene ble stående."),
       v("kristus-rex-framed-matte-slate-charcoal-mat.jpg", "Kristus Rex", "40 × 50", "olje", "Et portrett av en tilfeldig mann som kunstneren først trodde var Jesus.")
     ],
@@ -100,11 +100,11 @@ const SEKSJONER = [
     v("gardinfoss-40x60-olje-pa-lin-2026.jpg", "Gardinfoss", "40 × 60", "olje på lin", "", 2026),
     v("scho-neweide-landschaft-framed-architectural-satin-brass.jpg", "Schöneweide landschaft", "40 × 60", "olje på lin", "Malt fra sykkel på en sommerdag.", 2025),
     v("d-skog-framed-burnished-bronze-tray.jpg", "Død skog", "30 × 24", "akryl på lerret", "Døde trær er god brennsel.", 2026),
-    v("stilleben-med-pretzel-framed-ebonized-ash-floater.jpg", "Stilleben, pretzel", "40 × 30", "olje på lerret", "I en malers fattige dager avsløres hans karakter som tungsindig eller lettsindig.", 2024, "", null, { kommersiellHistorikk: [{ type: "utstilling", ar: 2024, institusjon: "Mosjøen Kunstforening", sted: "Mosjøen" }] }),
+    v("stilleben-med-pretzel-framed-ebonized-ash-floater.jpg", "Stilleben, pretzel", "40 × 30", "olje på lerret", "I en malers fattige dager avsløres hans karakter som tungsindig eller lettsindig.", 2024, "", null, { kommersiellHistorikk: [{ type: "utstilling", ar: 2024, institusjon: "Mosjøen Kunstforening", sted: "Nordland" }] }),
     v("stokk-stilleben-jpg-framed-burnished-bronze-tray.jpg", "Stilleben med stokk og stein", "40 × 30", "olje på lerret", "Et godt eksempel på et mislykket stilleben.", 2024),
-    v("tekanne-still-framed-blackened-hot-rolled-steel.jpg", "Stilleben med tekanne", "40 × 30", "olje på lerret", "For hver kopp te blir man mer edru.", 2024, "", null, { kommersiellHistorikk: [{ type: "utstilling", ar: 2024, institusjon: "Mosjøen Kunstforening", sted: "Mosjøen" }] }),
+    v("tekanne-still-framed-blackened-hot-rolled-steel.jpg", "Stilleben med tekanne", "40 × 30", "olje på lerret", "For hver kopp te blir man mer edru.", 2024, "", null, { kommersiellHistorikk: [{ type: "utstilling", ar: 2024, institusjon: "Mosjøen Kunstforening", sted: "Nordland" }] }),
     v("pensler-og-pepperborse-60x80-olje-pa-lin.jpg", "Pensler og pepperbørse", "60 × 80", "olje på lin", "", 2023),
-    v("studio-stilleben-40x30-olje-pa-staalpanel.jpg", "Studio stilleben", "40 × 30", "olje på stålpanel", "", 2023, "", null, { kommersiellHistorikk: [{ type: "utstilling", ar: 2024, institusjon: "Mosjøen Kunstforening", sted: "Mosjøen" }] }),
+    v("studio-stilleben-40x30-olje-pa-staalpanel.jpg", "Studio stilleben", "40 × 30", "olje på stålpanel", "", 2023, "", null, { kommersiellHistorikk: [{ type: "utstilling", ar: 2024, institusjon: "Mosjøen Kunstforening", sted: "Nordland" }] }),
     v("cowboy-i-lyset-framed-blackened-hot-rolled-steel.jpg", "Cowboy i lyset", "60 × 40", "olje på lin", "Lengsel etter evigheten, fordi den finnes.", 2024),
     v("morten-va-gen-framed-nordic-quarter-sawn-oak.jpg", "Morten J. Vågen", "49 × 50", "olje på lin", "Kunstneren fra Haugesund: Morten Jensen Vågen.", 2025),
     v("einar-furnes-framed-burnished-bronze-tray.jpg", "Portrett av min far", "60 × 40", "olje på lin", "Min far på studioet i Berlin.", 2026),
@@ -114,7 +114,7 @@ const SEKSJONER = [
   { tittel: "Tidløse ikoner", bg: MIDDELS, verk: [
     v("maria-og-barn-04-framed-blackened-hot-rolled-steel.jpg", "Maria og barn I", "55 × 84", "egg tempera på MDF", "", 2023),
     v("jomfrumadonna01-framed-architectural-satin-brass.jpg", "Maria og barn II", "55 × 84", "egg tempera på MDF", "", 2023),
-    v("madonna-etter-raphael-30x40-olje-pa-panel.jpg", "Madonna, etter Raphael", "30 × 40", "olje på panel", "", 2023, "", null, { kommersiellHistorikk: [{ type: "utstilling", ar: 2024, institusjon: "Mosjøen Kunstforening", sted: "Mosjøen" }] }),
+    v("madonna-etter-raphael-30x40-olje-pa-panel.jpg", "Madonna, etter Raphael", "30 × 40", "olje på panel", "", 2023, "", null, { kommersiellHistorikk: [{ type: "utstilling", ar: 2024, institusjon: "Mosjøen Kunstforening", sted: "Nordland" }] }),
     v("jesus-sover-i-ba-ten-framed-nordic-quarter-sawn-oak.jpg", "Jesus sover under stormen", "60 × 50", "akryl på bomull", "Jesus lå og sov på en pute bak i båten. De vekket ham og sa til ham: «Mester, bryr du deg ikke om at vi går under?»\nDa reiste han seg, truet vinden og sa til sjøen: «Ti, vær stille!» Så la vinden seg, og det ble blikk stille.", 2026, "Markus 4,38–39"),
     v("olav-den-hellige-50x70-akryl-pa-lerrett-2026.jpg", "Olav den hellige", "50 × 70", "akryl på lerret", "Han som kristnet Norge. For alltid.", 2026),
     v("reis-de-dode-50x70-akryl-pa-lerrett.jpg", "Reis de døde", "50 × 70", "akryl på lerret", "", 2026),
