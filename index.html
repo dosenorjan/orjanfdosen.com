@@ -198,6 +198,7 @@
                         (kilde || detaljer ? '<div class="artwork-detail-metadata">' + (detaljer ? "<p>" + esc(detaljer) + "</p>" : "") + kilde + "</div>" : "") +
                     "</div>" +
                 "</div>" +
+                '<a class="artwork-detail-back artwork-detail-back-bottom" href="' + esc(tilbakeUrl) + '">← ' + esc(tilbake) + '</a>' +
             "</article>";
         document.title = vdata.tittel + " — Ørjan F. Døsen";
     }
@@ -247,6 +248,11 @@
         lbImg.src = ""; lbImg.alt = ""; document.body.classList.remove("lightbox-open");
     }
     document.getElementById("side").addEventListener("click", (e) => {
+        const detailLink = e.target.closest(".artwork-detail-link");
+        if (detailLink) {
+            try { sessionStorage.setItem("archive-return-scroll", String(window.scrollY)); } catch (err) {}
+            return;
+        }
         const img = e.target.closest(".artwork");
         if (img) return openLightbox(img);
         const btn = e.target.closest(".info-toggle");
@@ -307,6 +313,13 @@
             ARCHIVE_READY = true;
             oppdaterSider();
             updateBackground();
+            try {
+                const savedY = sessionStorage.getItem("archive-return-scroll");
+                if (savedY !== null) {
+                    sessionStorage.removeItem("archive-return-scroll");
+                    requestAnimationFrame(() => window.scrollTo(0, Math.max(0, Number(savedY) || 0)));
+                }
+            } catch (err) {}
         } catch (error) {
             console.error("Kunne ikke hente det offentlige kunstarkivet:", error);
             document.getElementById("side").innerHTML =
