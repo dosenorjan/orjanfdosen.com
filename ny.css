@@ -345,3 +345,36 @@ body {
 @media (prefers-reduced-motion: reduce) {
     .archive-random-button { transition: none; }
 }
+
+
+/* Egen, nøktern faktablokk for utstillings- og kommersiell historikk */
+.artwork-detail-history {
+    max-width: 42rem;
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+.artwork-detail-history h2 {
+    margin: 0 0 1.25rem;
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.62;
+}
+.artwork-detail-history ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.artwork-detail-history li {
+    margin: 0 0 1.1rem;
+    font-size: 0.78rem;
+    line-height: 1.6;
+}
+.artwork-detail-history li p { margin: 0 0 0.2rem; }
+.artwork-detail-history-meta {
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    opacity: 0.62;
+}
