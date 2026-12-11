@@ -52,7 +52,8 @@
         </div>
     </section>
 
-    <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Bildevisning">
+        <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Lukk bildevisning">×</button>
         <img class="lightbox-image" id="lightbox-image" src="" alt="">
     </div>
 
@@ -240,14 +241,21 @@
     // ---------- lightbox og info-knapper ----------
     const lightbox = document.getElementById("lightbox");
     const lbImg = document.getElementById("lightbox-image");
+    const lbClose = document.getElementById("lightbox-close");
+    let lastLightboxTrigger = null;
     function openLightbox(a) {
+        lastLightboxTrigger = a;
         lbImg.src = a.currentSrc || a.src; lbImg.alt = a.alt;
         lightbox.classList.add("open"); lightbox.setAttribute("aria-hidden", "false");
         document.body.classList.add("lightbox-open");
+        lbClose.focus();
     }
     function closeLightbox() {
+        if (!lightbox.classList.contains("open")) return;
         lightbox.classList.remove("open"); lightbox.setAttribute("aria-hidden", "true");
         lbImg.src = ""; lbImg.alt = ""; document.body.classList.remove("lightbox-open");
+        if (lastLightboxTrigger && lastLightboxTrigger.isConnected) lastLightboxTrigger.focus();
+        lastLightboxTrigger = null;
     }
     document.getElementById("side").addEventListener("click", (e) => {
         const detailLink = e.target.closest(".artwork-detail-link");
@@ -268,7 +276,15 @@
         }
     });
     lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
+    lbClose.addEventListener("click", closeLightbox);
+    document.addEventListener("keydown", (e) => {
+        if (!lightbox.classList.contains("open")) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "Tab") {
+            e.preventDefault();
+            lbClose.focus();
+        }
+    });
 
     // ---------- bakgrunnen skifter mykt mens du scroller ----------
     const root = document.documentElement;
