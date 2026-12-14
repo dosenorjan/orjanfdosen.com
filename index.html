@@ -181,6 +181,32 @@
         return [...hoved, ...SEKSJONER.flatMap((s) => s.verk || []), ...tegninger];
     }
 
+    // Romfotografier knyttes til verkets eksisterende fil-ID. Flere bilder kan høre til samme verk.
+    const ROMFOTO = {
+        "charlie-kirk-the-martyr-framed-barbizon-walnut-gold-bead.jpg": ["charlie kirk-prayer chapel.png"],
+        "cowboy-i-lyset-framed-blackened-hot-rolled-steel.jpg": ["cowboy i lyset-sykehus rom.png"],
+        "da-pen-framed-florentine-23k-gold-leaf.jpg": ["daapen- lite kirkerom.png"],
+        "d-d-jesus-framed-venetian-mecca-silver.jpg": ["dead jesus in museum.png"],
+        "jesus-pa-vann-framed-ebonized-ash-floater.jpg": ["jesus on water-chapel room.png"],
+        "king-of-the-jews-framed-dutch-baroque-ebony.jpg": ["king of jews- italian baroq space.png"],
+        "kristus-rex-framed-matte-slate-charcoal-mat.jpg": ["kristus rex-prayer private room.png"],
+        "jomfrumaria03-framed-florentine-23k-gold-leaf.jpg": ["kvinne kled i solen-trekirke.png", "kvinnen kledd i solen museum.png"],
+        "livets-sirkel-framed-verdigris-oxidized-bronze.jpg": ["livets sirkel-stone church.png"],
+        "minesko-framed-atelier-brass-riveted-bronze.jpg": ["mine sko-studierom.png"],
+        "revelation-framed-dutch-baroque-ebony.jpg": ["revelation-studierom.png"]
+    };
+
+    function romfotoForVerk(w, tittel) {
+        const bilder = ROMFOTO[w.fil] || [];
+        if (!bilder.length) return "";
+        const overskrift = ({ no: "Verket i rommet", en: "The work in its space", de: "Das Werk im Raum" })[LANG];
+        return '<section class="artwork-room-photos" aria-label="' + esc(overskrift) + '">' +
+            '<h2>' + esc(overskrift) + '</h2>' +
+            bilder.map((fil) => '<figure><img src="images/Nyttdesign/romfoto/' + encodeURI(fil) +
+                '" alt="' + esc(tittel + " – " + overskrift) + '" loading="lazy" decoding="async"></figure>').join("") +
+            '</section>';
+    }
+
     function byggDetaljside() {
         document.getElementById("archive-search").hidden = true;
         const fil = new URLSearchParams(location.search).get("verk");
@@ -225,6 +251,7 @@
                         historikkHtml +
                     "</div>" +
                 "</div>" +
+                romfotoForVerk(w, vdata.tittel) +
                 '<a class="artwork-detail-back artwork-detail-back-bottom" href="' + esc(tilbakeUrl) + '">← ' + esc(tilbake) + '</a>' +
             "</article>";
         document.title = vdata.tittel + " — Ørjan F. Døsen";
