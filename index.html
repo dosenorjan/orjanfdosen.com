@@ -517,7 +517,7 @@
                 caption.className = "romfoto-caption";
                 img.insertAdjacentElement("afterend", caption);
             }
-            caption.textContent = tekst;
+            if (caption.textContent !== tekst) caption.textContent = tekst;
         });
     }
 
