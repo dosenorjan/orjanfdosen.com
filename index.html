@@ -14,6 +14,17 @@
       window.plausible=window.plausible||function(){(plausible.q=window.plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
       plausible.init()
     </script>
+
+<style id="romfoto-caption-style">
+.romfoto-caption {
+    margin: 7px 0 0;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: #888;
+    font-weight: 400;
+}
+</style>
+
 </head>
 <body>
 
@@ -483,5 +494,35 @@
 
     lastOffentligArkiv();
     </script>
+
+<script id="romfoto-caption-script">
+(() => {
+    const tekst = "Eksempel på et passende rom for verket.";
+
+    function leggTilRomtekst() {
+        document.querySelectorAll('img').forEach(img => {
+            const kilde = img.currentSrc || img.src || "";
+
+            if (!kilde.includes("romfoto/")) return;
+            if (img.nextElementSibling?.classList.contains("romfoto-caption")) return;
+
+            const caption = document.createElement("p");
+            caption.className = "romfoto-caption";
+            caption.textContent = tekst;
+            img.insertAdjacentElement("afterend", caption);
+        });
+    }
+
+    leggTilRomtekst();
+
+    new MutationObserver(leggTilRomtekst).observe(document.body, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["src", "srcset"]
+    });
+})();
+</script>
+
 </body>
 </html>
