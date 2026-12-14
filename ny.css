@@ -480,3 +480,53 @@ body {
         max-height: none;
     }
 }
+
+
+/* Egen historisk seksjon – samme typografiske ro som resten av arkivet. */
+.archive-period-section {
+    width: 100%;
+    margin-top: 8vh;
+    padding: 14vh 8vw 12vh;
+    border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+}
+.archive-period-content {
+    width: min(42rem, 100%);
+    margin: 0 auto;
+}
+.archive-period-kicker {
+    margin: 0 0 1.4rem;
+    font-size: 0.62rem;
+    line-height: 1.4;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    opacity: 0.52;
+}
+.archive-period-content h2 {
+    margin: 0 0 1.8rem;
+    font-size: clamp(1.35rem, 2.2vw, 2rem);
+    line-height: 1.2;
+    font-weight: 400;
+}
+.archive-period-intro {
+    max-width: 34rem;
+    margin: 0;
+    font-size: clamp(0.88rem, 1vw, 1rem);
+    line-height: 1.75;
+    opacity: 0.78;
+}
+.archive-period-note {
+    margin: 2rem 0 0;
+    font-size: 0.7rem;
+    line-height: 1.6;
+    opacity: 0.48;
+}
+body:has(.artwork-detail) .archive-period-section {
+    display: none;
+}
+@media (max-width: 700px) {
+    .archive-period-section {
+        margin-top: 5vh;
+        padding: 11vh 6vw 9vh;
+    }
+    .archive-period-content h2 { margin-bottom: 1.3rem; }
+}
