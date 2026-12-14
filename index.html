@@ -497,25 +497,37 @@
 
 <script id="romfoto-caption-script">
 (() => {
-    const tekst = "Eksempel på et passende rom for verket.";
+    const tekster = {
+        no: "Eksempel på et passende rom for verket.",
+        en: "Example of a suitable room for the artwork.",
+        de: "Beispiel für einen passenden Raum für das Kunstwerk."
+    };
 
-    function leggTilRomtekst() {
+    function oppdaterRomtekst() {
+        const sprak = document.documentElement.lang || "no";
+        const tekst = tekster[sprak] || tekster.no;
+
         document.querySelectorAll('img').forEach(img => {
             const kilde = img.currentSrc || img.src || "";
-
             if (!kilde.includes("romfoto/")) return;
-            if (img.nextElementSibling?.classList.contains("romfoto-caption")) return;
 
-            const caption = document.createElement("p");
-            caption.className = "romfoto-caption";
+            let caption = img.nextElementSibling;
+            if (!caption?.classList.contains("romfoto-caption")) {
+                caption = document.createElement("p");
+                caption.className = "romfoto-caption";
+                img.insertAdjacentElement("afterend", caption);
+            }
             caption.textContent = tekst;
-            img.insertAdjacentElement("afterend", caption);
         });
     }
 
-    leggTilRomtekst();
+    oppdaterRomtekst();
 
-    new MutationObserver(leggTilRomtekst).observe(document.body, {
+    document.querySelector(".sprak")?.addEventListener("click", () => {
+        requestAnimationFrame(oppdaterRomtekst);
+    });
+
+    new MutationObserver(oppdaterRomtekst).observe(document.body, {
         childList: true,
         subtree: true,
         attributes: true,
